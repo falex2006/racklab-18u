@@ -1,5 +1,5 @@
 {
-  "modelRevision": "racklab-20261128-404",
+  "modelRevision": "racklab-20261128-406",
   "sizeOrder": "width × depth × height unless specified per item",
   "units": "mm",
   "rackUnitHeight": 44.45,
@@ -561,7 +561,7 @@
       ],
       "sizeOrder": "length × height × depth",
       "certainty": "user confirmed horizontal orientation, lower rear location above UPS, and outlet count; exact model, dimensions, brackets and outlet appearance are provisional generic reconstruction",
-      "cable": "omitted until explicitly requested",
+      "cable": "connected in the 3D model by black Schuko/IEC cord from UPS output 2; cable runs along the base and fixed frame on tie mounts to the captive PDU input; a separate cord runs from PDU outlet 8 along the base and fixed frame to Dahua SG1016; route lengths and clearances are model estimates, not an installation wiring diagram",
       "bodySizeMm": {
         "width": 430,
         "height": 44,

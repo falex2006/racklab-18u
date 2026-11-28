@@ -880,7 +880,7 @@ function syncDinBreaker(){
  const button=document.querySelector('#din-breaker-toggle');
  if(!button)return;
  button.setAttribute('aria-pressed',String(dinBreakerOn));
- button.textContent=dinBreakerOn?'Рычаг BENY · I, вверх':'Рычаг BENY · O, вниз';
+ button.textContent=dinBreakerOn?'Рычаг BENY · I, вверх · механика':'Рычаг BENY · O, вниз · механика';
 }
 function toggleDinBreaker(){
  dinBreakerOn=!dinBreakerOn;
@@ -6528,7 +6528,11 @@ function addPowerCord(group,id,from,to,plugs,makePoints,{roof=false}={}){
  wire.receiveShadow=true;
  cord.add(wire);
  cord.userData.powerCord={id,from,to,plugs,roof,jacketDiameterMm:diameter,
-  routeLengthMm:Math.round(length),centerlineMm:[...points,...tail.getPoints(8).slice(1)].map(p=>p.toArray())};
+  routeLengthMm:Math.round(length),
+  routing:'bottom channel → fixed cabinet frame → rear equipment connection',
+  centerlineMm:[...points,...tail.getPoints(8).slice(1)].map(p=>p.toArray()),
+  renderedCenterlineMm:path.getPoints(Math.ceil(length/8)).map(p=>p.toArray()),
+  tiePointsMm:[]};
  return cord;
 }
 const powerTieBracket=mat('#33383b',.68,.22);
@@ -6562,6 +6566,9 @@ function addPowerRunTies(cord,x,z,lowY,highY){
    box(cord,1.3,6,5.4,anchorX,y,z,powerTieBracket,{shadow:false}).name='Power tie seat on fixed rear post';
   }
  }
+ cord.userData.powerCord.tiePointsMm=cord.children
+  .filter(part=>part.name==='Power loom cable tie')
+  .map(tie=>tie.position.toArray());
 }
 function buildPowerCords(){
  const retired=sceneResources(powerCordGroup);
@@ -7136,6 +7143,9 @@ function setSelected(id){
  <div class="prop"><span>Индикация Welrok</span><b>Напряжение, ток и мощность меняются в 3D как имитация</b></div>
  <div class="prop"><span>Legrand 004285, 2 шт.</span><b>Schuko 2P+E · 16 A / 250 V · 2,5 модуля · корпус 45 × 83 мм · от плоскости TS35 до лица 55,8 мм · чёрный цвет</b></div>
  <div class="prop"><span>Посадка розеток в модели</span><b>Лицо утоплено на ${format(dinFaceZ-legrandFaceZ,2)} мм · между центрами 80 мм · между корпусами 35 мм</b></div>
+ <p class="hint" role="note">DIN-проводка не соединена. BENY указывает BB1-63 1P/300 В как DC-автомат; рейтинг выбранного аппарата на 230 В AC не подтверждён. Рычаг ниже меняет только механическое положение в 3D, без коммутации имитации сети.</p>
+ <a class="source" href="https://www.beny.com/product-item/dc-mini-circuit-breaker-up-to-1200v/" target="_blank" rel="noreferrer">BB1-63 · страница производителя BENY ↗</a>
+ <a class="source" href="https://www.welrok.com/support/welrok-vip" target="_blank" rel="noreferrer">Welrok VIP · схема подключения производителя ↗</a>
  <p class="hint">Вылет в собранном лотке зависит от положения TS35 относительно крышки ЦМО.</p>
  <div class="prop"><span>Крепление аппаратов</span><b>Аппараты зацеплены за полки TS35. Заглушки закреплены в крышке.</b></div>`:'';
  const fanMountDetails=d.id==='fan'?`<div class="prop"><span>Временный placeholder</span><b>Положение и зазор до крыши предварительные; модуль не прорабатывается до выбора замены</b></div><div class="prop"><span>Паспортная оговорка</span><b>Карточка продавца одновременно указывает монтаж 1U и корпус высотой 55 мм; точное положение ушей к корпусу не опубликовано</b></div>`:'';
@@ -9410,9 +9420,3 @@ function animate(now=performance.now()){
  }
 }
 animate();
-
-
-
-
-
-
