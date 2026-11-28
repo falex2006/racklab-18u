@@ -1,16 +1,16 @@
 {
   "schema": "racklab-18u-v3",
-  "modelRevision": "racklab-20261128-398",
+  "modelRevision": "racklab-20261128-404",
   "units": "mm",
   "workspace": {
     "sidebarCollapsed": true
   },
   "camera": {
-    "view": "rear",
+    "view": "iso",
     "position": [
-      1.8982025386783976e-13,
-      630.0000000000001,
-      -1550
+      979.9999999999999,
+      1730,
+      1700
     ],
     "target": [
       0,
@@ -20,7 +20,7 @@
     "zoom": 1,
     "framing": null
   },
-  "selection": "ups",
+  "selection": "nvr32",
   "cabinet": {
     "doorOpen": false,
     "doorAngleDeg": 0,
@@ -48,6 +48,7 @@
     "yellowCords": true,
     "serviceCords": true,
     "incomingCables": true,
+    "powerCables": true,
     "transparent": false,
     "exploded": false,
     "airflow": false,
@@ -2373,7 +2374,9 @@
         "depth": 250,
         "height": 55
       },
-      "massKg": null
+      "massKg": null,
+      "powerPlugFits": [],
+      "coolingClearances": []
     },
     {
       "id": "ventBlank2",
@@ -2395,7 +2398,9 @@
         "depth": 18.4,
         "height": 48.475
       },
-      "massKg": 0.192
+      "massKg": 0.192,
+      "powerPlugFits": [],
+      "coolingClearances": []
     },
     {
       "id": "patch1",
@@ -2417,7 +2422,9 @@
         "depth": 109.05,
         "height": 47.15
       },
-      "massKg": 1.4
+      "massKg": 1.4,
+      "powerPlugFits": [],
+      "coolingClearances": []
     },
     {
       "id": "org1",
@@ -2439,7 +2446,9 @@
         "depth": 52.75,
         "height": 44.25
       },
-      "massKg": 0.7
+      "massKg": 0.7,
+      "powerPlugFits": [],
+      "coolingClearances": []
     },
     {
       "id": "dahua1",
@@ -2461,7 +2470,37 @@
         "depth": 233.62,
         "height": 46.775
       },
-      "massKg": 2.47
+      "massKg": 2.47,
+      "powerPlugFits": [
+        {
+          "port": "ac",
+          "type": "IEC C13",
+          "projectionMm": 36.60000002384186,
+          "availableMm": 313.27999997615814,
+          "remainingMm": 276.6799999523163,
+          "limit": "задняя стенка"
+        }
+      ],
+      "coolingClearances": [
+        {
+          "opening": "Вентилятор справа №1",
+          "fan": true,
+          "name": "Правая боковина",
+          "gap": 77.75
+        },
+        {
+          "opening": "Вентилятор справа №2",
+          "fan": true,
+          "name": "Правая боковина",
+          "gap": 77.75
+        },
+        {
+          "opening": "Левые прорези",
+          "fan": false,
+          "name": "Левая боковина",
+          "gap": 77.75
+        }
+      ]
     },
     {
       "id": "patch2",
@@ -2483,7 +2522,9 @@
         "depth": 109.05,
         "height": 47.15
       },
-      "massKg": 1.4
+      "massKg": 1.4,
+      "powerPlugFits": [],
+      "coolingClearances": []
     },
     {
       "id": "org2",
@@ -2505,7 +2546,9 @@
         "depth": 52.75,
         "height": 44.25
       },
-      "massKg": 0.7
+      "massKg": 0.7,
+      "powerPlugFits": [],
+      "coolingClearances": []
     },
     {
       "id": "org3",
@@ -2527,7 +2570,9 @@
         "depth": 52.75,
         "height": 44.25
       },
-      "massKg": 0.7
+      "massKg": 0.7,
+      "powerPlugFits": [],
+      "coolingClearances": []
     },
     {
       "id": "dahua2",
@@ -2549,7 +2594,37 @@
         "depth": 233.62,
         "height": 46.775
       },
-      "massKg": 2.47
+      "massKg": 2.47,
+      "powerPlugFits": [
+        {
+          "port": "ac",
+          "type": "IEC C13",
+          "projectionMm": 36.60000002384186,
+          "availableMm": 313.27999997615814,
+          "remainingMm": 276.6799999523163,
+          "limit": "задняя стенка"
+        }
+      ],
+      "coolingClearances": [
+        {
+          "opening": "Вентилятор справа №1",
+          "fan": true,
+          "name": "Правая боковина",
+          "gap": 77.75
+        },
+        {
+          "opening": "Вентилятор справа №2",
+          "fan": true,
+          "name": "Правая боковина",
+          "gap": 77.75
+        },
+        {
+          "opening": "Левые прорези",
+          "fan": false,
+          "name": "Левая боковина",
+          "gap": 77.75
+        }
+      ]
     },
     {
       "id": "gigabit",
@@ -2568,10 +2643,40 @@
       },
       "mountedSizeMm": {
         "width": 482.6,
-        "depth": 164.85,
+        "depth": 169.58,
         "height": 47.575
       },
-      "massKg": 1.63
+      "massKg": 1.63,
+      "powerPlugFits": [
+        {
+          "port": "ac",
+          "type": "IEC C13",
+          "projectionMm": 36.60000002384186,
+          "availableMm": 377.9,
+          "remainingMm": 341.2999999761581,
+          "limit": "задняя стенка"
+        }
+      ],
+      "coolingClearances": [
+        {
+          "opening": "Левая решётка",
+          "fan": false,
+          "name": "Левая боковина",
+          "gap": 77.75
+        },
+        {
+          "opening": "Правая решётка",
+          "fan": false,
+          "name": "Правая боковина",
+          "gap": 77.75
+        },
+        {
+          "opening": "Задняя решётка",
+          "fan": false,
+          "name": "Задняя стенка",
+          "gap": 380.5
+        }
+      ]
     },
     {
       "id": "nvr16",
@@ -2593,7 +2698,49 @@
         "depth": 327.45,
         "height": 52
       },
-      "massKg": 2.6
+      "massKg": 2.6,
+      "powerPlugFits": [
+        {
+          "port": "ac",
+          "type": "IEC C13",
+          "projectionMm": 36.60000002384186,
+          "availableMm": 218.79999997615812,
+          "remainingMm": 182.19999995231626,
+          "limit": "задняя стенка"
+        }
+      ],
+      "coolingClearances": [
+        {
+          "opening": "Левые прорези 1",
+          "fan": false,
+          "name": "Левая боковина",
+          "gap": 105.25
+        },
+        {
+          "opening": "Правые прорези 1",
+          "fan": false,
+          "name": "Правая боковина",
+          "gap": 105.25
+        },
+        {
+          "opening": "Правые прорези 2",
+          "fan": false,
+          "name": "Правая боковина",
+          "gap": 105.25
+        },
+        {
+          "opening": "Круглая решётка слева",
+          "fan": false,
+          "name": "Левая боковина",
+          "gap": 105.25
+        },
+        {
+          "opening": "Задний вентилятор",
+          "fan": true,
+          "name": "Силовая трасса · ИБП → Hikvision NVR 16",
+          "gap": 180.45001831054685
+        }
+      ]
     },
     {
       "id": "nvr32",
@@ -2615,7 +2762,61 @@
         "depth": 398.707,
         "height": 72
       },
-      "massKg": 5
+      "massKg": 5,
+      "powerPlugFits": [
+        {
+          "port": "ac",
+          "type": "IEC C13",
+          "projectionMm": 36.60000002384186,
+          "availableMm": 172.30000002384185,
+          "remainingMm": 135.7,
+          "limit": "задняя стенка"
+        }
+      ],
+      "coolingClearances": [
+        {
+          "opening": "Левые прорези 1",
+          "fan": false,
+          "name": "Левая боковина",
+          "gap": 77.75
+        },
+        {
+          "opening": "Левые прорези 2",
+          "fan": false,
+          "name": "Левая боковина",
+          "gap": 77.75
+        },
+        {
+          "opening": "Правые прорези 1",
+          "fan": false,
+          "name": "Правая боковина",
+          "gap": 77.75
+        },
+        {
+          "opening": "Правые прорези 2",
+          "fan": false,
+          "name": "Правая боковина",
+          "gap": 77.75
+        },
+        {
+          "opening": "Круглая решётка слева",
+          "fan": false,
+          "name": "Левая боковина",
+          "gap": 77.75
+        },
+        {
+          "opening": "Задняя решётка",
+          "fan": false,
+          "name": "Силовая трасса · ИБП → Hikvision NVR 32",
+          "gap": 156.3524464796139
+        },
+        {
+          "opening": "Прорези на крышке",
+          "fan": false,
+          "name": "Hikvision DS-7616NI-Q2/16P",
+          "gap": 49.12500000000006
+        }
+      ]
     },
     {
       "id": "din",
@@ -2637,7 +2838,9 @@
         "depth": 81.05,
         "height": 133
       },
-      "massKg": 2.42
+      "massKg": 2.42,
+      "powerPlugFits": [],
+      "coolingClearances": []
     },
     {
       "id": "ups",
@@ -2659,7 +2862,604 @@
         "depth": 322.35,
         "height": 87.35
       },
-      "massKg": 12.4
+      "massKg": 12.4,
+      "powerPlugFits": [
+        {
+          "port": "iec-1",
+          "type": "IEC C14",
+          "projectionMm": 36.60000002384186,
+          "availableMm": 223,
+          "remainingMm": 186.39999997615814,
+          "limit": "задняя стенка"
+        },
+        {
+          "port": "iec-2",
+          "type": "IEC C14",
+          "projectionMm": 36.60000002384186,
+          "availableMm": 223,
+          "remainingMm": 186.39999997615814,
+          "limit": "задняя стенка"
+        },
+        {
+          "port": "iec-3",
+          "type": "IEC C14",
+          "projectionMm": 36.60000002384186,
+          "availableMm": 221.9999999940395,
+          "remainingMm": 185.39999997019765,
+          "limit": "крышка кабельного ввода"
+        },
+        {
+          "port": "schuko-1",
+          "type": "Schuko CEE 7/7",
+          "projectionMm": 15.524999988079074,
+          "availableMm": 222.99999998807903,
+          "remainingMm": 207.47499999999997,
+          "limit": "крышка кабельного ввода"
+        },
+        {
+          "port": "schuko-2",
+          "type": "Schuko CEE 7/7",
+          "projectionMm": 15.524999988079074,
+          "availableMm": 222.99999998807903,
+          "remainingMm": 207.47499999999997,
+          "limit": "крышка кабельного ввода"
+        },
+        {
+          "port": "ac",
+          "type": "IEC C13",
+          "projectionMm": 36.60000002384186,
+          "availableMm": 224.14999999999998,
+          "remainingMm": 187.54999997615812,
+          "limit": "задняя стенка"
+        }
+      ],
+      "coolingClearances": [
+        {
+          "opening": "Передняя перфорация",
+          "fan": false,
+          "name": "Закрытая дверь",
+          "gap": 41.5
+        },
+        {
+          "opening": "Задняя перфорация",
+          "fan": false,
+          "name": "Задняя стенка",
+          "gap": 224
+        }
+      ]
+    }
+  ],
+  "powerRoutes": [
+    {
+      "id": "ИБП → Dahua PoE №1",
+      "from": {
+        "device": "ups",
+        "port": "iec-1"
+      },
+      "to": {
+        "device": "dahua1",
+        "port": "ac"
+      },
+      "plugs": [
+        "IEC C14",
+        "IEC C13"
+      ],
+      "roof": false,
+      "jacketDiameterMm": 7.4,
+      "routeLengthMm": 1626,
+      "centerlineMm": [
+        [
+          143,
+          94.45,
+          -111.5
+        ],
+        [
+          143,
+          94.45,
+          -121.5
+        ],
+        [
+          143,
+          36,
+          -179
+        ],
+        [
+          143,
+          12,
+          -179
+        ],
+        [
+          -268,
+          12,
+          -179
+        ],
+        [
+          -268,
+          12,
+          -288
+        ],
+        [
+          -268,
+          697.325,
+          -288
+        ],
+        [
+          -184,
+          697.325,
+          -288
+        ],
+        [
+          -184,
+          697.325,
+          -21.220000023841862
+        ]
+      ]
+    },
+    {
+      "id": "ИБП → Dahua PoE №2",
+      "from": {
+        "device": "ups",
+        "port": "iec-2"
+      },
+      "to": {
+        "device": "dahua2",
+        "port": "ac"
+      },
+      "plugs": [
+        "IEC C14",
+        "IEC C13"
+      ],
+      "roof": false,
+      "jacketDiameterMm": 7.4,
+      "routeLengthMm": 1479,
+      "centerlineMm": [
+        [
+          117.99999618530273,
+          94.45,
+          -111.5
+        ],
+        [
+          117.99999618530273,
+          94.45,
+          -121.5
+        ],
+        [
+          117.99999618530273,
+          48,
+          -165
+        ],
+        [
+          117.99999618530273,
+          24,
+          -165
+        ],
+        [
+          -254,
+          24,
+          -165
+        ],
+        [
+          -254,
+          24,
+          -276
+        ],
+        [
+          -254,
+          612.975,
+          -276
+        ],
+        [
+          -184,
+          612.975,
+          -276
+        ],
+        [
+          -184,
+          612.975,
+          -65.22000002384186
+        ],
+        [
+          -184,
+          612.5280381923827,
+          -60.78623267716217
+        ],
+        [
+          -184,
+          611.2461309453125,
+          -56.656607187904356
+        ],
+        [
+          -184,
+          609.217745522461,
+          -52.91959081974031
+        ],
+        [
+          -184,
+          606.5313491875002,
+          -49.66365083634186
+        ],
+        [
+          -184,
+          603.2754092041016,
+          -46.977254501380926
+        ],
+        [
+          -184,
+          599.5383928359375,
+          -44.94886907852937
+        ],
+        [
+          -184,
+          595.4087673466797,
+          -43.66696183145905
+        ],
+        [
+          -184,
+          590.975,
+          -43.22000002384186
+        ],
+        [
+          -184,
+          585.975,
+          -43.22000002384186
+        ],
+        [
+          -184,
+          581.5412326533202,
+          -42.77303821622468
+        ],
+        [
+          -184,
+          577.4116071640625,
+          -41.49113096915436
+        ],
+        [
+          -184,
+          573.6745907958984,
+          -39.462745546302806
+        ],
+        [
+          -184,
+          570.4186508125,
+          -36.776349211341866
+        ],
+        [
+          -184,
+          567.7322544775391,
+          -33.520409227943425
+        ],
+        [
+          -184,
+          565.7038690546875,
+          -29.78339285977936
+        ],
+        [
+          -184,
+          564.4219618076172,
+          -25.65376737052155
+        ],
+        [
+          -184,
+          563.975,
+          -21.220000023841862
+        ]
+      ]
+    },
+    {
+      "id": "ИБП → Hikvision NVR 16",
+      "from": {
+        "device": "ups",
+        "port": "iec-3"
+      },
+      "to": {
+        "device": "nvr16",
+        "port": "ac"
+      },
+      "plugs": [
+        "IEC C14",
+        "IEC C13"
+      ],
+      "roof": false,
+      "jacketDiameterMm": 7.4,
+      "routeLengthMm": 1155,
+      "centerlineMm": [
+        [
+          94,
+          94.45,
+          -111.5
+        ],
+        [
+          94,
+          94.45,
+          -121.5
+        ],
+        [
+          94,
+          60,
+          -150
+        ],
+        [
+          94,
+          36,
+          -150
+        ],
+        [
+          -242,
+          36,
+          -150
+        ],
+        [
+          -242,
+          36,
+          -263
+        ],
+        [
+          -242,
+          430.82500000000005,
+          -263
+        ],
+        [
+          -111,
+          430.82500000000005,
+          -263
+        ],
+        [
+          -111,
+          430.82500000000005,
+          -115.70000002384188
+        ]
+      ]
+    },
+    {
+      "id": "ИБП → Hikvision NVR 32",
+      "from": {
+        "device": "ups",
+        "port": "schuko-1"
+      },
+      "to": {
+        "device": "nvr32",
+        "port": "ac"
+      },
+      "plugs": [
+        "Schuko",
+        "IEC C13"
+      ],
+      "roof": false,
+      "jacketDiameterMm": 7.4,
+      "routeLengthMm": 1000,
+      "centerlineMm": [
+        [
+          65.57716446627535,
+          125.02716446627535,
+          -82.00000000596049
+        ],
+        [
+          75.47665940288701,
+          134.92665940288703,
+          -82.00000000596049
+        ],
+        [
+          75.47665940288701,
+          36,
+          -137
+        ],
+        [
+          75.47665940288701,
+          12,
+          -137
+        ],
+        [
+          252,
+          12,
+          -137
+        ],
+        [
+          252,
+          12,
+          -286
+        ],
+        [
+          252,
+          316.7,
+          -286
+        ],
+        [
+          108,
+          316.7,
+          -286
+        ],
+        [
+          108,
+          316.7,
+          -162.19999997615815
+        ]
+      ]
+    },
+    {
+      "id": "ИБП → PDU",
+      "from": {
+        "device": "ups",
+        "port": "schuko-2"
+      },
+      "to": {
+        "device": "pdu8",
+        "port": "feed"
+      },
+      "plugs": [
+        "Schuko",
+        "captive"
+      ],
+      "roof": false,
+      "jacketDiameterMm": 7.4,
+      "routeLengthMm": 609,
+      "centerlineMm": [
+        [
+          -31.577164466275356,
+          69.87283553372465,
+          -82.00000000596049
+        ],
+        [
+          -41.476659402887016,
+          59.97334059711299,
+          -82.00000000596049
+        ],
+        [
+          -41.476659402887016,
+          46,
+          -153
+        ],
+        [
+          -41.476659402887016,
+          46,
+          -235
+        ],
+        [
+          276,
+          46,
+          -235
+        ],
+        [
+          276,
+          161.125,
+          -235
+        ],
+        [
+          240,
+          161.125,
+          -235
+        ]
+      ]
+    },
+    {
+      "id": "PDU → Dahua SG1016",
+      "from": {
+        "device": "pdu8",
+        "port": 8
+      },
+      "to": {
+        "device": "gigabit",
+        "port": "ac"
+      },
+      "plugs": [
+        "Schuko",
+        "IEC C13"
+      ],
+      "roof": false,
+      "jacketDiameterMm": 7.4,
+      "routeLengthMm": 1043,
+      "centerlineMm": [
+        [
+          200.82716446627535,
+          133.54783553372465,
+          -209.45000000000002
+        ],
+        [
+          210.726659402887,
+          123.64834059711299,
+          -209.45000000000002
+        ],
+        [
+          260,
+          123.64834059711299,
+          -209.45000000000002
+        ],
+        [
+          260,
+          24,
+          -209.45000000000002
+        ],
+        [
+          260,
+          24,
+          -250
+        ],
+        [
+          260,
+          474.87500000000006,
+          -250
+        ],
+        [
+          122.69999694824219,
+          474.87500000000006,
+          -250
+        ],
+        [
+          122.69999694824219,
+          474.87500000000006,
+          43.400000000000006
+        ]
+      ]
+    },
+    {
+      "id": "Ввод крыши → ИБП",
+      "from": {
+        "device": "mains",
+        "port": "roof",
+        "external": true
+      },
+      "to": {
+        "device": "ups",
+        "port": "ac"
+      },
+      "plugs": [
+        "Schuko",
+        "IEC C13"
+      ],
+      "roof": true,
+      "jacketDiameterMm": 7.4,
+      "routeLengthMm": 1559,
+      "centerlineMm": [
+        [
+          38.99999999999999,
+          985,
+          -217
+        ],
+        [
+          52.999999999999986,
+          985,
+          -217
+        ],
+        [
+          52.999999999999986,
+          886.5,
+          -217
+        ],
+        [
+          287,
+          886.5,
+          -217
+        ],
+        [
+          287,
+          867.5,
+          -290
+        ],
+        [
+          287,
+          23,
+          -290
+        ],
+        [
+          287,
+          23,
+          -119
+        ],
+        [
+          189,
+          23,
+          -119
+        ],
+        [
+          189,
+          99.45,
+          -119
+        ],
+        [
+          189,
+          99.45,
+          -110.35000000000002
+        ]
+      ]
     }
   ],
   "auxiliaryEquipment": [
@@ -2675,7 +3475,7 @@
       "mountedSizeMm": {
         "width": 482.6,
         "depth": 35.05,
-        "height": 44.25
+        "height": 53.599
       },
       "rearClearance": {
         "wallMm": 46.5,
@@ -2683,48 +3483,63 @@
         "limit": "rear-cable-cover"
       },
       "socketClearance": {
+        "probeMm": {
+          "width": null,
+          "height": null,
+          "depth": null,
+          "bend": null
+        },
         "probeWidthMm": 38,
         "probeHeightMm": 38,
         "results": [
           {
             "number": 1,
+            "occupied": false,
             "availableMm": 387.05,
             "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
           },
           {
             "number": 2,
+            "occupied": false,
             "availableMm": 387.05,
             "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
           },
           {
             "number": 3,
+            "occupied": false,
             "availableMm": 387.05,
             "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
           },
           {
             "number": 4,
+            "occupied": false,
             "availableMm": 387.05,
             "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
           },
           {
             "number": 5,
+            "occupied": false,
             "availableMm": 387.05,
             "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
           },
           {
             "number": 6,
+            "occupied": false,
             "availableMm": 387.05,
             "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
           },
           {
             "number": 7,
+            "occupied": false,
             "availableMm": 387.05,
             "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
           },
           {
             "number": 8,
-            "availableMm": 387.05,
-            "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
+            "occupied": true,
+            "connectedDevice": "gigabit",
+            "availableMm": null,
+            "limit": null
           }
         ]
       },

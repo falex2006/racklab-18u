@@ -1002,7 +1002,17 @@ for(const {x,z} of roofFixings){
  head.castShadow=true;head.receiveShadow=true;g.add(head);
 }
 rack.userData.roofCableCover=recessedDeckEntryCover('roof-cable-entry-cover',H,-1);
-for(const x of [-286,286])for(const z of [zf-12,zb+12])box(g,16,H-2*capH,14,x,H/2,z,cabinetFrame);
+const cornerPostX=286,cornerPostWidth=16,cornerPostDepth=14,rearPostZ=zb+12;
+for(const side of [-1,1])for(const z of [zf-12,rearPostZ]){
+ const post=box(g,cornerPostWidth,H-2*capH,cornerPostDepth,side*cornerPostX,H/2,z,cabinetFrame);
+ if(z===rearPostZ)post.name='Fixed rear cabinet stiffener';
+}
+rack.userData.powerTiePost={
+ innerX:cornerPostX-cornerPostWidth/2,
+ outerX:cornerPostX+cornerPostWidth/2,
+ rearZ:rearPostZ-cornerPostDepth/2,
+ frontZ:rearPostZ+cornerPostDepth/2
+};
 // The wall-facing sections share one plane. Back the two seams with a
 // recessed lap so they read as assembly joints without exposing the interior.
 const rearZ=-D/2,rearFlangeHeight=40,rearSeamGap=1;
@@ -2331,11 +2341,11 @@ function rearConnectorBounds(port,input,body){
  const halfHeight=Math.max(max.y-min.y,input.heightMm??0)/2;
  return {minX:x-halfWidth,maxX:x+halfWidth,minY:y-halfHeight,maxY:y+halfHeight,minZ:min.z+equipmentMountZ};
 }
-function rearCableFitSpace(device){
+function rearCableFitSpace(device,connectionBounds){
  const input=rearCableFitInputs.get(device.id);
  const port=rearPorts(device).find(port=>port.id===input?.portId);
  const body=equipmentEnvelope(device);
- const bounds=port?rearConnectorBounds(port,input,body):body;
+ const bounds=connectionBounds??(port?rearConnectorBounds(port,input,body):body);
  const wallMm=bounds.minZ-rack.userData.rearPanelInnerZ;
  let result={availableMm:wallMm,limitName:'задняя стенка',bounds};
  if(bounds.minX< -rack.userData.sidePanelInnerX||bounds.maxX>rack.userData.sidePanelInnerX){
@@ -2356,6 +2366,35 @@ function rearCableFitSpace(device){
   if(gap<result.availableMm)result={availableMm:gap,limitName:name,bounds,obstacleBounds:other};
  }
  return result;
+}
+function installedPowerPlugFits(device){
+ const fits=[];
+ for(const cord of powerCordGroup.children){
+  for(const plug of cord.children){
+   const connection=plug.userData.powerConnection;
+   if(connection?.device!==device.id)continue;
+   const {min,max}=new THREE.Box3().setFromObject(plug,true);
+   const faceZ=plug.position.z;
+   const footprint={minX:min.x,maxX:max.x,minY:min.y-DISPLAY_LIFT,maxY:max.y-DISPLAY_LIFT,minZ:faceZ};
+   const {availableMm,limitName}=rearCableFitSpace(device,footprint);
+   const projectionMm=faceZ-min.z;
+   fits.push({port:connection.port,type:connection.type,projectionMm,
+    availableMm,remainingMm:availableMm-projectionMm,limit:limitName});
+  }
+ }
+ return fits;
+}
+function installedPowerPlugMarkup(device){
+ const fits=installedPowerPlugFits(device);
+ if(!fits.length)return '';
+ const ports=rearPorts(device);
+ const rows=fits.map(({port,type,projectionMm,remainingMm,limit})=>{
+  const label=ports.find(item=>item.id===port)?.label??port;
+  const gap=(remainingMm<0?'наложение ':'зазор ')+format(Math.abs(remainingMm),1)+' мм';
+  return '<div class="prop"><span>'+label+' · '+type+'</span><b>'+format(projectionMm,1)+' мм вылет · '+gap+' · '+limit+'</b></div>';
+ }).join('');
+ return '<details class="rear-cable-fit"><summary>Подключённые силовые штекеры · '+fits.length+'</summary>'+
+  rows+'<p class="hint">Расчёт по проекции штекера и литого хвостовика. Изгиб проводов проверяется отдельно.</p></details>';
 }
 const format=(n,digits=0)=>n===null?'—':n.toLocaleString('ru-RU',{maximumFractionDigits:digits});
 function rearCableFit(device,space){
@@ -3041,23 +3080,25 @@ function cabinetMountDepth(){
 }
 let frontMountFitBounds=[];
 let pduFitParts=[];
+let powerCoolingParts=[];
 let frontDoorFitKey='',frontDoorFit=null;
-function depthInFootprint(mesh,matrix,footprint,direction=1,minZ=-Infinity){
+function depthInFootprint(mesh,matrix,footprint,direction=1,plane=-Infinity,axis='z',planeSign=1){
+ const [horizontal,vertical]=coolingPlaneAxes[axis];
  const {position}=mesh.geometry.attributes,index=mesh.geometry.index;
  const vertices=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()];
  let front=-Infinity;
  for(let k=0;k<(index?.count??position.count);k+=3){
   vertices.forEach((point,i)=>point.fromBufferAttribute(position,index?index.getX(k+i):k+i).applyMatrix4(matrix));
-  if(vertices.every(point=>point.z*direction<=front))continue;
-  let polygon=clipMountPolygon(vertices,'x',footprint.min.x,1);
+  if(vertices.every(point=>point[axis]*direction<=front))continue;
+  let polygon=clipMountPolygon(vertices,horizontal,footprint.min.x,1);
   if(!polygon.length)continue;
-  polygon=clipMountPolygon(polygon,'x',footprint.max.x,-1);
+  polygon=clipMountPolygon(polygon,horizontal,footprint.max.x,-1);
   if(!polygon.length)continue;
-  polygon=clipMountPolygon(polygon,'y',footprint.min.y,1);
+  polygon=clipMountPolygon(polygon,vertical,footprint.min.y,1);
   if(!polygon.length)continue;
-  polygon=clipMountPolygon(polygon,'y',footprint.max.y,-1);
-  if(Number.isFinite(minZ)&&polygon.length)polygon=clipMountPolygon(polygon,'z',minZ,1);
-  for(const point of polygon)front=Math.max(point.z*direction,front);
+  polygon=clipMountPolygon(polygon,vertical,footprint.max.y,-1);
+  if(Number.isFinite(plane)&&polygon.length)polygon=clipMountPolygon(polygon,axis,plane,planeSign);
+  for(const point of polygon)front=Math.max(point[axis]*direction,front);
  }
  return Number.isFinite(front)?front*direction:null;
 }
@@ -3159,17 +3200,29 @@ function pduRearClearance(rearShiftMm=0){
  }
  return {wallMm,availableMm,limit};
 }
+function pduConnectedOutlets(){
+ return new Map(powerCordGroup.children.flatMap(cord=>{
+  const {from,to}=cord.userData.powerCord;
+  return from.device==='pdu8'?[[from.port,to.device]]:[];
+ }));
+}
 function pduSocketClearances(width,height){
+ const connected=pduConnectedOutlets();
  const result=[];
  for(const socket of internalPDU.userData.socketCenters){
   const {x,y,z,number}=socket;
+  const connectedDevice=connected.get(number);
+  if(connectedDevice){
+   result.push({number,occupied:true,connectedDevice,availableMm:null,limit:null});
+   continue;
+  }
   const footprint={min:{x:x-width/2,y:y-height/2},max:{x:x+width/2,y:y+height/2}};
   let limit='закрытая дверь',availableMm=rack.userData.closedDoorBackZ-z;
   if(footprint.min.x< -rack.userData.sidePanelInnerX||footprint.max.x>rack.userData.sidePanelInnerX){
-   result.push({number,availableMm:0,limit:'боковина шкафа'});continue;
+   result.push({number,occupied:false,availableMm:0,limit:'боковина шкафа'});continue;
   }
   if(footprint.min.y<rack.userData.baseInnerY||footprint.max.y>rack.userData.roofInnerY){
-   result.push({number,availableMm:0,limit:'основание или крыша шкафа'});continue;
+   result.push({number,occupied:false,availableMm:0,limit:'основание или крыша шкафа'});continue;
   }
   for(const {mesh,matrix,bounds,part} of pduFitParts){
    if(bounds.max.z<z||bounds.min.z>=z+availableMm||
@@ -3179,22 +3232,40 @@ function pduSocketClearances(width,height){
    if(nearZ===null||nearZ-z>=availableMm)continue;
    availableMm=nearZ-z;limit=part;
   }
-  result.push({number,availableMm,limit});
+  result.push({number,occupied:false,availableMm,limit});
  }
  return result;
 }
 const pduProbeDiameter=38;
+const pduProbeFields=['width','height','depth','bend'];
+function readPduProbe(){
+ return Object.fromEntries(pduProbeFields.map(key=>{
+  const field=document.querySelector('#pdu-plug-'+key);
+  return [key,field.validity.valid&&Number.isFinite(field.valueAsNumber)?field.valueAsNumber:null];
+ }));
+}
+function loadPduProbe(values){
+ for(const key of pduProbeFields){
+  const field=document.querySelector('#pdu-plug-'+key),value=values?.[key];
+  field.value=Number.isFinite(value)&&value>=Number(field.min)?String(value):'';
+ }
+ renderPduSocketFit();
+}
+function pduSocketFit(){
+ const probeMm=readPduProbe();
+ const probeWidthMm=probeMm.width??pduProbeDiameter,probeHeightMm=probeMm.height??pduProbeDiameter;
+ return {probeMm,probeWidthMm,probeHeightMm,results:pduSocketClearances(probeWidthMm,probeHeightMm)};
+}
 function renderPduSocketFit(){
- const read=id=>{
-  const field=document.querySelector(id);
-  return field.validity.valid&&Number.isFinite(field.valueAsNumber)?field.valueAsNumber:null;
- };
- const width=read('#pdu-plug-width'),height=read('#pdu-plug-height'),depth=read('#pdu-plug-depth'),bend=read('#pdu-plug-bend');
- const sockets=pduSocketClearances(width??pduProbeDiameter,height??pduProbeDiameter);
+ const {probeMm:{width,height,depth,bend},results:sockets}=pduSocketFit();
  const dimensionsEntered=[width,height,depth,bend].every(Number.isFinite);
  const sum=dimensionsEntered?depth+bend:null;
  const output=document.querySelector('#pdu-socket-results');
- output.innerHTML=sockets.map(({number,availableMm,limit})=>{
+ output.innerHTML=sockets.map(({number,occupied,connectedDevice,availableMm,limit})=>{
+  if(occupied){
+   const label=data.find(device=>device.id===connectedDevice)?.short??connectedDevice;
+   return '<div class="prop"><span>Розетка '+number+'</span><b>Занята · '+label+'</b></div>';
+  }
   const remaining=sum===null?null:availableMm-sum;
   const fit=remaining===null?'':remaining<0?` · не хватает ${format(-remaining,1)} мм`:` · запас ${format(remaining,1)} мм`;
   return `<div class="prop"><span>Розетка ${number}</span><b>${format(availableMm,1)} мм · ${limit}${fit}</b></div>`;
@@ -6363,6 +6434,7 @@ function rearPowerPoint(id,portId){
 }
 function angledSchuko(group,face,axis,roll,recessDepth=0){
  const body=new THREE.Group();
+ body.userData.powerPlugType='Schuko CEE 7/7';
  body.name='Schuko CEE 7/7 · angled moulded plug';
  body.position.copy(face);
  body.quaternion.setFromUnitVectors(point3(0,0,1),axis);
@@ -6400,6 +6472,7 @@ function angledSchuko(group,face,axis,roll,recessDepth=0){
 }
 function acPlug(group,face,axis,type,orientation=0){
  const body=new THREE.Group();
+ body.userData.powerPlugType=type;
  body.name=type+' moulded plug';
  body.position.copy(face);
  body.quaternion.setFromUnitVectors(point3(0,0,1),axis);
@@ -6429,7 +6502,12 @@ function addPowerCord(group,id,from,to,plugs,makePoints,{roof=false}={}){
  const cord=new THREE.Group();
  cord.name='AC · '+id;
  group.add(cord);
- const points=makePoints(cord);
+ const tail=new THREE.CurvePath();
+ const points=makePoints(cord,tail);
+ for(const [index,plug] of cord.children.filter(part=>part.userData.powerPlugType).entries()){
+  const endpoint=index===0?from:to;
+  plug.userData.powerConnection={...endpoint,type:plug.userData.powerPlugType};
+ }
  const path=new THREE.CurvePath();
  let start=points[0];
  for(let i=1;i<points.length-1;i++){
@@ -6443,69 +6521,130 @@ function addPowerCord(group,id,from,to,plugs,makePoints,{roof=false}={}){
   start=exit;
  }
  path.add(new THREE.LineCurve3(start,points.at(-1)));
+ for(const segment of tail.curves)path.add(segment);
  const length=path.getLength(),diameter=7.4;
  const wire=new THREE.Mesh(new THREE.TubeGeometry(path,Math.ceil(length/7),diameter/2,8,false),powerJacket);
  wire.name='Black AC cable jacket';
  wire.receiveShadow=true;
  cord.add(wire);
  cord.userData.powerCord={id,from,to,plugs,roof,jacketDiameterMm:diameter,
-  routeLengthMm:Math.round(length),centerlineMm:points.map(p=>p.toArray())};
+  routeLengthMm:Math.round(length),centerlineMm:[...points,...tail.getPoints(8).slice(1)].map(p=>p.toArray())};
  return cord;
+}
+const powerTieBracket=mat('#33383b',.68,.22);
+function addPowerRunTies(cord,x,z,lowY,highY){
+ const post=rack.userData.powerTiePost;
+ const side=Math.sign(x),absX=Math.abs(x),outsidePostDepth=z<post.rearZ||z>post.frontZ;
+ const faceZ=z<post.rearZ?post.rearZ:post.frontZ;
+ const anchorX=side*(outsidePostDepth?THREE.MathUtils.clamp(absX,post.innerX+3,post.outerX-2):post.innerX);
+ for(const y of [85,225,380,535,690,815]){
+  if(y<lowY+35||y>highY-35)continue;
+  const tie=new THREE.Mesh(new THREE.TorusGeometry(4,0.55,4,12),powerPlug);
+  tie.rotation.x=Math.PI/2;
+  tie.scale.z=3;
+  tie.position.set(x,y,z);
+  tie.name='Power loom cable tie';
+  cord.add(tie);
+
+  // An offset saddle attaches to the fixed post and stays with the cables
+  // when a side panel or the rear wall is hidden for inspection.
+  const depthOnly=Math.abs(anchorX-x)<1;
+  const buckleX=depthOnly?x:x+side*4.4;
+  const buckleZ=depthOnly?z+Math.sign(faceZ-z)*4.4:z;
+  box(cord,3,2.8,2.8,buckleX,y,buckleZ,powerPlug,{shadow:false}).name='Power loom tie buckle';
+  if(!depthOnly)box(cord,Math.abs(anchorX-buckleX)+.6,3.8,2.2,(anchorX+buckleX)/2,y,z,
+   powerTieBracket,{shadow:false}).name='Power tie offset saddle';
+  if(outsidePostDepth){
+   box(cord,2.2,3.8,Math.abs(faceZ-buckleZ)+.6,anchorX,y,(faceZ+buckleZ)/2,
+    powerTieBracket,{shadow:false}).name='Power tie saddle return';
+   box(cord,5.4,6,1.3,anchorX,y,faceZ,powerTieBracket,{shadow:false}).name='Power tie seat on fixed rear post';
+  }else{
+   box(cord,1.3,6,5.4,anchorX,y,z,powerTieBracket,{shadow:false}).name='Power tie seat on fixed rear post';
+  }
+ }
 }
 function buildPowerCords(){
  const retired=sceneResources(powerCordGroup);
  powerCordGroup.clear();
  const rear=point3(0,0,-1),front=point3(0,0,1),side=point3(1,0,0);
  const direct=[
-  {id:'dahua1',outlet:'iec-1',label:'Dahua PoE №1',x:-262,z:-289,exitZ:-179,rise:29},
-  {id:'dahua2',outlet:'iec-2',label:'Dahua PoE №2',x:-252,z:-279,exitZ:-165,rise:18},
-  {id:'nvr16',outlet:'iec-3',label:'Hikvision NVR 16',x:-242,z:-269,exitZ:-151,rise:7},
-  {id:'nvr32',outlet:'schuko-1',label:'Hikvision NVR 32',x:251,z:-276,exitZ:-167,rise:-21},
+  {id:'dahua1',outlet:'iec-1',label:'Dahua PoE №1',x:-268,z:-288,floorY:12,floorZ:-179},
+  {id:'dahua2',outlet:'iec-2',label:'Dahua PoE №2',x:-254,z:-276,floorY:24,floorZ:-165},
+  {id:'nvr16',outlet:'iec-3',label:'Hikvision NVR 16',x:-242,z:-263,floorY:36,floorZ:-150},
+  {id:'nvr32',outlet:'schuko-1',label:'Hikvision NVR 32',x:252,z:-286,floorY:12,floorZ:-137},
  ];
- for(const {id,outlet,label,x,z,exitZ,rise} of direct){
+ for(const {id,outlet,label,x,z,floorY,floorZ} of direct){
   const output=rearPowerPoint('ups',outlet),input=rearPowerPoint(id,'ac');
   if(!output||!input)continue;
   const sourcePlug=outlet.startsWith('iec')?'IEC C14':'Schuko';
-  addPowerCord(powerCordGroup,'ИБП → '+label,{device:'ups',port:outlet},{device:id,port:'ac'},
-   [sourcePlug,'IEC C13'],cord=>{
-    const angled=sourcePlug==='Schuko'?angledSchuko(cord,output,rear,Math.PI*1.25,9):null;
-    const from=angled?.end??acPlug(cord,output,rear,sourcePlug,Math.PI/2);
-    const end=acPlug(cord,input,rear,'IEC C13',id.startsWith('nvr')?Math.PI/2:0);
-    const lowY=output.y+rise;
-    return [from,angled?.lead??point3(from.x,from.y,from.z-16),point3(from.x,lowY,exitZ),point3(x,lowY,exitZ),
-     point3(x,lowY,z),point3(x,end.y,z),point3(end.x,end.y,z),end];
+  const cord=addPowerCord(powerCordGroup,'ИБП → '+label,{device:'ups',port:outlet},{device:id,port:'ac'},
+   [sourcePlug,'IEC C13'],(group,tail)=>{
+    const angled=sourcePlug==='Schuko'?angledSchuko(group,output,rear,Math.PI*1.25,9):null;
+    const from=angled?.end??acPlug(group,output,rear,sourcePlug,Math.PI/2);
+    const lead=angled?.lead??point3(from.x,from.y,from.z-10);
+    const end=acPlug(group,input,rear,'IEC C13',id.startsWith('nvr')?Math.PI/2:0);
+    const ceilingOfLan=id==='dahua2'?49:0;
+    const branchY=end.y+ceilingOfLan;
+    const points=[from,lead,point3(lead.x,floorY+24,floorZ),point3(lead.x,floorY,floorZ),
+     point3(x,floorY,floorZ),point3(x,floorY,z),point3(x,branchY,z),point3(end.x,branchY,z)];
+    if(id!=='dahua2')return [...points,end];
+
+    // Two R22 turns keep the cable above the LAN comb and enter C13 axially.
+    const turnRadius=22,control=turnRadius*.55228475;
+    const turnStart=point3(end.x,branchY,end.z-2*turnRadius);
+    const upper=point3(end.x,branchY-turnRadius,end.z-turnRadius);
+    const lower=point3(end.x,end.y+turnRadius,end.z-turnRadius);
+    tail.add(new THREE.CubicBezierCurve3(turnStart,turnStart.clone().add(point3(0,0,control)),
+     upper.clone().add(point3(0,control,0)),upper));
+    tail.add(new THREE.LineCurve3(upper,lower));
+    tail.add(new THREE.CubicBezierCurve3(lower,lower.clone().add(point3(0,-control,0)),
+     end.clone().add(point3(0,0,-control)),end));
+    return [...points,turnStart];
    });
+  addPowerRunTies(cord,x,z,floorY,input.y);
  }
  const pduFeed=rearPowerPoint('ups','schuko-2');
  const mains=rearPowerPoint('ups','ac');
  const sg=rearPowerPoint('gigabit','ac');
- if(pduFeed)addPowerCord(powerCordGroup,'ИБП → PDU',{device:'ups',port:'schuko-2'},{device:'pdu8',port:'feed'},
-  ['Schuko','captive'],cord=>{
-   const {end:from,lead}=angledSchuko(cord,pduFeed,rear,Math.PI/4,9);
-   const end=acPlug(cord,point3(...internalPDU.userData.cordEntry),side,'PDU captive input');
-   // Branch below the PDU shell and approach the captive lead from its open side.
-   return [from,lead,point3(lead.x,lead.y,-146),point3(269,pduFeed.y+19,-146),
-    point3(269,pduFeed.y+19,end.z),point3(269,end.y,end.z),end];
-  });
+ if(pduFeed){
+  const x=276,floorY=46,z=-235;
+  const cord=addPowerCord(powerCordGroup,'ИБП → PDU',{device:'ups',port:'schuko-2'},{device:'pdu8',port:'feed'},
+   ['Schuko','captive'],group=>{
+    const {end:from,lead}=angledSchuko(group,pduFeed,rear,Math.PI/4,9);
+    const end=acPlug(group,point3(...internalPDU.userData.cordEntry),side,'PDU captive input');
+    return [from,lead,point3(lead.x,floorY,-153),point3(lead.x,floorY,z),point3(x,floorY,z),
+     point3(x,end.y,z),end];
+   });
+  addPowerRunTies(cord,x,z,floorY,internalPDU.userData.cordEntry[1]);
+ }
  if(sg){
   const socket=internalPDU.userData.socketCenters.at(-1);
-  addPowerCord(powerCordGroup,'PDU → Dahua SG1016',{device:'pdu8',port:socket.number},{device:'gigabit',port:'ac'},
-   ['Schuko','IEC C13'],cord=>{
-    const {end:from,lead}=angledSchuko(cord,point3(socket.x,socket.y,socket.z),front,socket.roll,13.5);
-    const end=acPlug(cord,sg,rear,'IEC C13');
-    return [from,lead,point3(259,lead.y,lead.z),
-     point3(259,lead.y,-258),point3(259,end.y,-258),point3(end.x,end.y,-258),end];
+  const x=260,floorY=24,z=-250;
+  const cord=addPowerCord(powerCordGroup,'PDU → Dahua SG1016',{device:'pdu8',port:socket.number},{device:'gigabit',port:'ac'},
+   ['Schuko','IEC C13'],group=>{
+    const {end:from,lead}=angledSchuko(group,point3(socket.x,socket.y,socket.z),front,socket.roll,13.5);
+    const end=acPlug(group,sg,rear,'IEC C13');
+    // The PDU down-leg and the SG1016 up-leg follow separate depths.
+    return [from,lead,point3(x,lead.y,lead.z),point3(x,floorY,lead.z),point3(x,floorY,z),
+     point3(x,end.y,z),point3(end.x,end.y,z),end];
    });
+  addPowerRunTies(cord,x,z,floorY,sg.y);
  }
- if(mains)addPowerCord(powerCordGroup,'Ввод крыши → ИБП',{device:'mains',port:'roof',external:true},{device:'ups',port:'ac'},
-  ['Schuko','IEC C13'],cord=>{
-   const top=rack.userData.roofInnerY;
-   const outlet=point3(0,top+93,-217),down=point3(0,-1,0);
-   const {end:from,lead}=angledSchuko(cord,outlet,down,Math.PI/2);
-   const end=acPlug(cord,mains,rear,'IEC C13');
-   return [from,lead,point3(lead.x,top-13,lead.z),point3(275,top-13,lead.z),point3(275,top-32,-288),
-    point3(275,end.y-13,-288),point3(275,end.y-13,-128),point3(end.x,end.y,-128),end];
-  },{roof:true});
+ if(mains){
+  const laneX=287,laneZ=-290,floorY=23;
+  const top=rack.userData.roofInnerY;
+  const cord=addPowerCord(powerCordGroup,'Ввод крыши → ИБП',{device:'mains',port:'roof',external:true},{device:'ups',port:'ac'},
+   ['Schuko','IEC C13'],group=>{
+    const outlet=point3(0,top+93,-217),down=point3(0,-1,0);
+    const {end:from,lead}=angledSchuko(group,outlet,down,Math.PI/2);
+    const end=acPlug(group,mains,rear,'IEC C13');
+    const underRoof=top-13;
+    return [from,lead,point3(lead.x,underRoof,lead.z),point3(laneX,underRoof,lead.z),
+     point3(laneX,top-32,laneZ),point3(laneX,floorY,laneZ),
+     point3(laneX,floorY,-119),point3(end.x,floorY,-119),point3(end.x,end.y,-119),end];
+   },{roof:true});
+  addPowerRunTies(cord,laneX,laneZ,floorY,top-32);
+ }
  disposeRetiredEquipmentResources(retired,scene);
 }
 function powerCordInstalled(cord){
@@ -6601,6 +6740,7 @@ function rebuildEquipment(){
  frontMountFitBounds=[];
  installedWasherSeats=[];
  pduFitParts=[];
+ powerCoolingParts=[];
  frontDoorFit=null;
  const collectFitParts=(root,part,callback)=>{
   root.updateWorldMatrix(true,true);
@@ -6650,6 +6790,16 @@ function rebuildEquipment(){
  buildServiceCords();
  buildIncomingCables();
  buildPowerCords();
+ for(const cord of powerCordGroup.children){
+  const {from,to}=cord.userData.powerCord;
+  const device=data.find(item=>item.id===to.device);
+  const label=from.device==='pdu8'?'вилка и шнур '+(device?.short??to.device):'силовая разводка';
+  collectFitParts(cord,label,entry=>powerCoolingParts.push({
+   ...entry,
+   bounds:{minX:entry.bounds.min.x,maxX:entry.bounds.max.x,minY:entry.bounds.min.y,maxY:entry.bounds.max.y,minZ:entry.bounds.min.z,maxZ:entry.bounds.max.z},
+   name:'Силовая трасса · '+cord.userData.powerCord.id
+  }));
+ }
  renderFrontDoorFit();renderPduSocketFit();
  applyPatchCordPalette();updateMetrics();setSelected(selected);
 }
@@ -7028,7 +7178,7 @@ function setSelected(id){
    <button id="rear-fit-preview" type="button" aria-pressed="false">Показать зону в 3D</button>
    <p class="hint">Укажите вылет штекера и запас на изгиб. Для выбранного порта ширина и высота задают общую зону штекера и изгиба, центрированную на разъёме. Расчёт берёт прямоугольные габариты деталей.</p>
   </details>`:'';
- const rearClearanceDetails=`<div class="prop"><span>Доступная глубина за корпусом</span><b>${serviceDepth} мм · ${serviceLabel}</b></div>${rearCableFitControl}`;
+ const rearClearanceDetails=`<div class="prop"><span>Доступная глубина за корпусом</span><b>${serviceDepth} мм · ${serviceLabel}</b></div>${installedPowerPlugMarkup(d)}${rearCableFitControl}`;
  const srcLinks=['dahua1','dahua2'].includes(d.id)?`<a class="source" href="${d.source}" target="_blank" rel="noreferrer">Dahua DH-S3226 ↗</a><a class="source" href="https://materialfile.dahuasecurity.com/uploads/cpq/80211/drawings/S3226-24ET-240_DIMENSIONS.pdf" target="_blank" rel="noreferrer">Чертёж габаритов ↗</a><a class="source" href="https://materialfile.dahuasecurity.com/uploads/cpq/88440/drawings/1_0_01_20_12182_919581255.pdf" target="_blank" rel="noreferrer">Лист установки ↗</a>`:d.id==='gigabit'?`<a class="source" href="${d.source}" target="_blank" rel="noreferrer">Dahua DH-SG1016 ↗</a><a class="source" href="https://materialfile.dahuasecurity.com/uploads/cpq/77807/drawings/SG1016_DIMENSIONS.pdf" target="_blank" rel="noreferrer">Чертёж габаритов ↗</a><a class="source" href="https://materialfile.dahuasecurity.com/uploads/cpq/77807/drawings/SG1016_PORT.pdf" target="_blank" rel="noreferrer">Панели и разъёмы ↗</a><a class="source" href="https://materialfile.dahuasecurity.com/uploads/cpq/88440/drawings/1_0_01_20_12182_919581255.pdf" target="_blank" rel="noreferrer">Лист установки ↗</a>`:d.id==='din'?`<a class="source" href="${d.source}" target="_blank" rel="noreferrer">Паспорт ЦМО ↗</a><a class="source" href="https://www.vseinstrumenti.ru/product/avtomaticheskij-vyklyuchatel-postoyannogo-toka-1p-40a-v-300v-harakteristika-v-1-5-ka-zjbeny-bb1-63-1p-40-300v-13560415/" target="_blank" rel="noreferrer">ZJBeny BB1-63 ↗</a><a class="source" href="https://www.beny.com/wp-content/uploads/2021/04/DC-circuit-breaker-BB1-63-datasheet-IEC-2021-BENY-New.pdf" target="_blank" rel="noreferrer">Чертёж и паспорт BENY ↗</a><a class="source" href="https://www.welrok.com/relay/welrok-vip-63-bk" target="_blank" rel="noreferrer">Welrok ↗</a><a class="source" href="https://assets.legrand.com/pim/NP-FT-GT/F02438EN-00.pdf" target="_blank" rel="noreferrer">Чертёж Legrand 004285 ↗</a><a class="source" href="https://www.elec.ru/news/2026/10/30/novinki-dekron-professionalnaja-serija-modulnogo-o.html" target="_blank" rel="noreferrer">DEKRON / Анкрон ↗</a>`:d.id==='nvr16'?`<a class="source" href="${d.source}" target="_blank" rel="noreferrer">Паспорт Hikvision DS-7616NI-Q2/16P ↗</a><a class="source" href="https://us-legacy.hikvision.com/en/system/files_force/manual/ud12055b_baseline_user_manual_76_77_8600ni-q_k_network_video_recorder_v3.4.100_20181009.pdf?download=1" target="_blank" rel="noreferrer">Руководство Q2 · индикаторы ↗</a><a class="source" href="https://cdn.salla.sa/PdWZXq/GrxxtpQBLMxybm7DD2dBQBArx7X2hEJ5LNNR6xeY.png" target="_blank" rel="noreferrer">Крупное фото Q2/16P ↗</a>`:d.id==='nvr32'?`<a class="source" href="${d.source}" target="_blank" rel="noreferrer">Паспорт Hikvision DS-7732NI-M4 ↗</a><a class="source" href="https://www.ipcenter.es/es/large/DS-7732NI-M4-%7C-HIKVISION-Grabador-NVR-de-32-canales-%7C-Resoluci%C3%B3n-m%C3%A1xima-32Mpx%402ch-%7C-Alarmas-%7C-Audio-%7C-320-Mbps-%7C-POS-i31107.jpg" target="_blank" rel="noreferrer">Крупное фото M4 ↗</a><a class="source" href="https://assets.hikvision.com/prd/public/all/doc/m000148067/UD37586B-A_Network-Video-Recorder_User-Manual_V5.03.000_20250523.pdf" target="_blank" rel="noreferrer">Руководство M4 · индикаторы ↗</a>`:d.id.startsWith('org')?`<a class="source" href="${d.source}" target="_blank" rel="noreferrer">Карточка W&T и фотографии ↗</a><a class="source" href="https://www.wtlan.ru/%D0%9A%D0%90%D0%A2%D0%90%D0%9B%D0%9E%D0%93%20WT.pdf" target="_blank" rel="noreferrer">Каталог W&T ↗</a>`:d.source?`<a class="source" href="${d.source}" target="_blank" rel="noreferrer">Источник ↗</a>`:'<span class="hint">Источник производителя не определён</span>';
  let de=document.querySelector('#details');
  const powerDetail=d.power>0?`<div class="prop"><span>${d.id==='ups'?'Предельная выходная мощность ИБП':d.id.startsWith('dahua')?'Потребление на полной нагрузке':'Паспортное потребление'}</span><b>${d.id==='ups'?'до ':d.id.startsWith('dahua')?'до ':'≤'}${d.power} Вт${d.id==='ups'?' · не потребление':''}${d.id==='nvr16'?' · без HDD и с отключённым PoE':''}${d.id==='nvr32'?' · без HDD':''}</b></div>`:'';
@@ -7618,6 +7768,7 @@ function coolingOpenings(d){
   add('Левые прорези','x',-1,-d.width/2,2,-d.depth/2-2,144,23);
  }else if(d.id==='gigabit'){
   for(const side of [-1,1])add(side<0?'Левая решётка':'Правая решётка','x',side,side*d.width/2,0,-85,38,33);
+  add('Задняя решётка','z',-1,62,.66,-d.depth,44.3,25.1);
  }else if(d.id==='nvr16'||d.id==='nvr32'){
   const isQ2=d.id==='nvr16',offset=isQ2?0:nvr32FrontOffset;
   for(const side of [-1,1])nvrSideVentRanges(isQ2,side).forEach(([start,end],index)=>{
@@ -7663,6 +7814,19 @@ function coolingFit(d,opening,blockers,center=installedCoolingCenter(d,opening))
   const gap=coolingObstacleGap(opening,center,bounds);
   if(gap!==null&&gap<result.gap)result={name,gap};
  }
+ const [u,v]=coolingPlaneAxes[axis];
+ const footprint={
+  min:{x:center[u]-opening.width/2,y:center[v]-opening.height/2},
+  max:{x:center[u]+opening.width/2,y:center[v]+opening.height/2}
+ };
+ for(const {name,mesh,matrix,bounds} of powerCoolingParts){
+  const broadGap=coolingObstacleGap(opening,center,bounds);
+  if(broadGap===null||broadGap>=result.gap)continue;
+  const closest=depthInFootprint(mesh,matrix,footprint,-sign,center[axis],axis,sign);
+  if(closest===null)continue;
+  const gap=Math.max(0,sign*(closest-center[axis]));
+  if(gap<result.gap)result={name,gap};
+ }
  return result;
 }
 function installedMeshBounds(part){
@@ -7694,16 +7858,22 @@ function routerCoolingImpact(box){
  }
  return changes.sort((a,b)=>a.after-b.after||b.before-a.before);
 }
+function installedCoolingClearances(device){
+ const openings=coolingOpenings(device);
+ if(!openings.length)return [];
+ const blockers=installedObstacles(device);
+ return openings.map(opening=>({
+  opening:opening.label,fan:opening.fan,...coolingFit(device,opening,blockers)
+ }));
+}
 function coolingClearanceMarkup(d){
- const openings=coolingOpenings(d);
- if(!openings.length)return '';
- const blockers=installedObstacles(d);
- const rows=openings.map(opening=>{
-  const {name,gap}=coolingFit(d,opening,blockers);
-  return `<div class="prop"><span>${opening.label}</span><b>${format(gap,2)} мм · ${name}</b></div>`;
+ const clearances=installedCoolingClearances(d);
+ if(!clearances.length)return '';
+ const rows=clearances.map(({opening,name,gap})=>{
+  return `<div class="prop"><span>${opening}</span><b>${format(gap,2)} мм · ${name}</b></div>`;
  }).join('');
  return `<details class="rear-cable-fit"><summary>Зазоры у вентиляции</summary>${rows}
-  <p class="hint">Кратчайший зазор по нормали в пределах прямоугольной проекции решётки, при закрытом шкафе. Форма отверстий и воздушный поток в расчёт не входят.</p></details>`;
+  <p class="hint">Кратчайший зазор по нормали в пределах прямоугольной проекции решётки, при закрытом шкафе. Учитываются установленные силовые кабели и держатели. Расчёт проверяет геометрию проёма, без моделирования воздушного потока.</p></details>`;
 }
 function addCoolingOutline(device,{axis,sign,center,width,height,shape,fan}){
  const outline=shape==='ellipse'
@@ -8601,10 +8771,12 @@ function buildConfiguration(){
   equipment:data.map(device=>({
    id:device.id,u:device.u,visible:device.visible!==false,mounting:mountingTypeFor(device.id),rearServiceClearance:rearServiceClearance(device),
    bodySizeMm:getBodySizeMm(device),mountedSizeMm:mountedEquipmentSizeMm(device.id),massKg:device.mass,
+   powerPlugFits:installedPowerPlugFits(device),
+   coolingClearances:installedCoolingClearances(device),
   })),
   powerRoutes:powerCordGroup.children.map(cord=>cord.userData.powerCord),
   auxiliaryEquipment:[
-   {id:'pdu8',mounted:true,outlets:8,bodySizeMm:internalPDU.userData.envelopeMm,mountedSizeMm:readSizeMm(new THREE.Box3().setFromObject(internalPDU)),rearClearance:pduRearClearance(),socketClearance:{probeWidthMm:pduProbeDiameter,probeHeightMm:pduProbeDiameter,results:pduSocketClearances(pduProbeDiameter,pduProbeDiameter)},location:'horizontal across the lower rear, directly above the UPS',mounting:'end brackets span between both lower rear vertical posts; exact PDU model not specified'},
+   {id:'pdu8',mounted:true,outlets:8,bodySizeMm:internalPDU.userData.envelopeMm,mountedSizeMm:readSizeMm(new THREE.Box3().setFromObject(internalPDU)),rearClearance:pduRearClearance(),socketClearance:pduSocketFit(),location:'horizontal across the lower rear, directly above the UPS',mounting:'end brackets span between both lower rear vertical posts; exact PDU model not specified'},
    ...data.filter(d=>supportedEquipment.has(d.id)).map(d=>({id:`support-${d.id}`,supports:d.id,u:d.u,quantity:1,...supportKitFor(d),fit:inspectSupportFit(d)})),
   ]
  };
@@ -8747,6 +8919,7 @@ document.querySelector('#load').onchange=async e=>{
   loadSfpCaps(c.network?.removedSfpCaps);
   dinAdapterInputs.forEach((input,i)=>Object.assign(input,readDinAdapter(c.powerPlanning?.dinAdapters?.[i])));
   dinAdapterPreview=false;
+  loadPduProbe(c.auxiliaryEquipment?.find?.(item=>item?.id==='pdu8')?.socketClearance?.probeMm);
   for(const {id,input} of poePlanning){
    const value=c.powerPlanning?.poeWattsPerPort?.[id];
    input.value=validPoeWatts(value)?String(value):'';
@@ -8936,13 +9109,16 @@ function buildGlbSnapshot(){
    node.userData={widthDimensionsMm:source.userData.widthDimensionsMm,leafWidthBasis:'photo-reconstruction'};
   }else if(source===internalPDU){
    node.userData={id:'pdu8',outlets:8,rackUnit:source.userData.rackUnit,envelopeMm:source.userData.envelopeMm,
-    mountedSizeMm:readSizeMm(new THREE.Box3().setFromObject(source)),mounting:source.userData.mounting};
+    mountedSizeMm:readSizeMm(new THREE.Box3().setFromObject(source)),mounting:source.userData.mounting,
+    connectedOutlets:Object.fromEntries(pduConnectedOutlets())};
   }else if(supportedEquipment.has(source.userData.supports)){
    const id=source.userData.supports;
    const device=data.find(item=>item.id===id);
    node.userData={id:`support-${id}`,supports:id,model:supportKitFor(device).model,fit:inspectSupportFit(device)};
   }else if(source.userData.incomingLine){
    node.userData={...source.userData.incomingLine};
+  }else if(source.userData.powerConnection){
+   node.userData={...source.userData.powerConnection};
   }else if(source.userData.powerCord){
    node.userData={...source.userData.powerCord};
   }else if(source.userData.networkCord){
