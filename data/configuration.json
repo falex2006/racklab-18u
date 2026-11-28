@@ -1,0 +1,2785 @@
+{
+  "schema": "racklab-18u-v3",
+  "modelRevision": "racklab-20261128-398",
+  "units": "mm",
+  "workspace": {
+    "sidebarCollapsed": true
+  },
+  "camera": {
+    "view": "rear",
+    "position": [
+      1.8982025386783976e-13,
+      630.0000000000001,
+      -1550
+    ],
+    "target": [
+      0,
+      630,
+      0
+    ],
+    "zoom": 1,
+    "framing": null
+  },
+  "selection": "ups",
+  "cabinet": {
+    "doorOpen": false,
+    "doorAngleDeg": 0,
+    "doorRemoved": false,
+    "doorHingeRight": true,
+    "sidePanelsRemoved": false,
+    "leftSidePanelRemoved": false,
+    "rightSidePanelRemoved": false,
+    "rearPanelHidden": false,
+    "rearCableEntriesOpen": false,
+    "roofCableEntryOpen": true,
+    "baseCableEntryOpen": false,
+    "organizerCoversRemoved": false,
+    "organizer1CoverRemoved": false,
+    "organizer2CoverRemoved": false,
+    "organizer3CoverRemoved": false,
+    "dinCoverRemoved": false
+  },
+  "layers": {
+    "emptyCabinet": false,
+    "glass": true,
+    "rackProfiles": true,
+    "rackFasteners": true,
+    "patchCords": true,
+    "yellowCords": true,
+    "serviceCords": true,
+    "incomingCables": true,
+    "transparent": false,
+    "exploded": false,
+    "airflow": false,
+    "labels": true
+  },
+  "lighting": {
+    "ledEnabled": false,
+    "ledColor": "red",
+    "ledBrightness": 70,
+    "dimStudio": true
+  },
+  "nvrPower": {
+    "nvr16": true,
+    "nvr32": true
+  },
+  "powerDemo": {
+    "mainsPresent": true,
+    "dinBreakerOn": false,
+    "sg1016Power": true,
+    "sg1016Mode": "Default",
+    "poeSwitchPower": {
+      "dahua1": true,
+      "dahua2": true
+    }
+  },
+  "powerPlanning": {
+    "poeWattsPerPort": {},
+    "dinAdapters": [
+      {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "neck": null
+      },
+      {
+        "width": null,
+        "height": null,
+        "depth": null,
+        "neck": null
+      }
+    ]
+  },
+  "rearCableFit": {},
+  "network": {
+    "patchCordColor": "scheme",
+    "incomingLines": [
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 1,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -79.5,
+          901,
+          -214.3
+        ],
+        "externalEndMm": [
+          -79.5,
+          2401,
+          -214.3
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -198,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2214
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 2,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -73.3,
+          901,
+          -214.3
+        ],
+        "externalEndMm": [
+          -73.3,
+          2401,
+          -214.3
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -181.8,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2224
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 3,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -67.1,
+          901,
+          -214.3
+        ],
+        "externalEndMm": [
+          -67.1,
+          2401,
+          -214.3
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -165.6,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2234
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 4,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -60.9,
+          901,
+          -214.3
+        ],
+        "externalEndMm": [
+          -60.9,
+          2401,
+          -214.3
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -149.4,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2244
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 5,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -54.7,
+          901,
+          -214.3
+        ],
+        "externalEndMm": [
+          -54.7,
+          2401,
+          -214.3
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -133.2,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2254
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 6,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -48.5,
+          901,
+          -214.3
+        ],
+        "externalEndMm": [
+          -48.5,
+          2401,
+          -214.3
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -117,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2264
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 7,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -79.5,
+          901,
+          -208.1
+        ],
+        "externalEndMm": [
+          -79.5,
+          2401,
+          -208.1
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -93,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2309
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 8,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -73.3,
+          901,
+          -208.1
+        ],
+        "externalEndMm": [
+          -73.3,
+          2401,
+          -208.1
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -76.8,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2319
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 9,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -67.1,
+          901,
+          -208.1
+        ],
+        "externalEndMm": [
+          -67.1,
+          2401,
+          -208.1
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -60.6,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2329
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 10,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -60.9,
+          901,
+          -208.1
+        ],
+        "externalEndMm": [
+          -60.9,
+          2401,
+          -208.1
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -44.4,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2338
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 11,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -54.7,
+          901,
+          -208.1
+        ],
+        "externalEndMm": [
+          -54.7,
+          2401,
+          -208.1
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -28.200000000000003,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2348
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 12,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -48.5,
+          901,
+          -208.1
+        ],
+        "externalEndMm": [
+          -48.5,
+          2401,
+          -208.1
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -12,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2358
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 13,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -79.5,
+          901,
+          -201.9
+        ],
+        "externalEndMm": [
+          -79.5,
+          2401,
+          -201.9
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          12,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2405
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 14,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -73.3,
+          901,
+          -201.9
+        ],
+        "externalEndMm": [
+          -73.3,
+          2401,
+          -201.9
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          28.200000000000003,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2415
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 15,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -67.1,
+          901,
+          -201.9
+        ],
+        "externalEndMm": [
+          -67.1,
+          2401,
+          -201.9
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          44.4,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2424
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 16,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -60.9,
+          901,
+          -201.9
+        ],
+        "externalEndMm": [
+          -60.9,
+          2401,
+          -201.9
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          60.6,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2434
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 17,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -54.7,
+          901,
+          -201.9
+        ],
+        "externalEndMm": [
+          -54.7,
+          2401,
+          -201.9
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          76.8,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2443
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 18,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -48.5,
+          901,
+          -201.9
+        ],
+        "externalEndMm": [
+          -48.5,
+          2401,
+          -201.9
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          93,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2458
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 19,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -79.5,
+          901,
+          -195.7
+        ],
+        "externalEndMm": [
+          -79.5,
+          2401,
+          -195.7
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          117,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2502
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 20,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -73.3,
+          901,
+          -195.7
+        ],
+        "externalEndMm": [
+          -73.3,
+          2401,
+          -195.7
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          133.2,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2511
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 21,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -67.1,
+          901,
+          -195.7
+        ],
+        "externalEndMm": [
+          -67.1,
+          2401,
+          -195.7
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          149.4,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2520
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 22,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -60.9,
+          901,
+          -195.7
+        ],
+        "externalEndMm": [
+          -60.9,
+          2401,
+          -195.7
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          165.6,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2529
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 23,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -54.7,
+          901,
+          -195.7
+        ],
+        "externalEndMm": [
+          -54.7,
+          2401,
+          -195.7
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          181.8,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2543
+      },
+      {
+        "id": "camera1",
+        "target": "patch1",
+        "via": null,
+        "port": 24,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          -48.5,
+          901,
+          -195.7
+        ],
+        "externalEndMm": [
+          -48.5,
+          2401,
+          -195.7
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          198,
+          786.225,
+          137.95
+        ],
+        "modeledLengthMm": 2560
+      },
+      {
+        "id": "camera2",
+        "target": "patch2",
+        "via": null,
+        "port": 1,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          50.7,
+          901,
+          -238.2
+        ],
+        "externalEndMm": [
+          50.7,
+          2401,
+          -238.2
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -198,
+          652.875,
+          137.95
+        ],
+        "modeledLengthMm": 2789
+      },
+      {
+        "id": "camera2",
+        "target": "patch2",
+        "via": null,
+        "port": 2,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          56.9,
+          901,
+          -238.2
+        ],
+        "externalEndMm": [
+          56.9,
+          2401,
+          -238.2
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -181.8,
+          652.875,
+          137.95
+        ],
+        "modeledLengthMm": 2779
+      },
+      {
+        "id": "camera2",
+        "target": "patch2",
+        "via": null,
+        "port": 3,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          63.1,
+          901,
+          -238.2
+        ],
+        "externalEndMm": [
+          63.1,
+          2401,
+          -238.2
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -165.6,
+          652.875,
+          137.95
+        ],
+        "modeledLengthMm": 2769
+      },
+      {
+        "id": "camera2",
+        "target": "patch2",
+        "via": null,
+        "port": 4,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          69.3,
+          901,
+          -238.2
+        ],
+        "externalEndMm": [
+          69.3,
+          2401,
+          -238.2
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -149.4,
+          652.875,
+          137.95
+        ],
+        "modeledLengthMm": 2760
+      },
+      {
+        "id": "camera2",
+        "target": "patch2",
+        "via": null,
+        "port": 5,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          50.7,
+          901,
+          -232
+        ],
+        "externalEndMm": [
+          50.7,
+          2401,
+          -232
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -133.2,
+          652.875,
+          137.95
+        ],
+        "modeledLengthMm": 2722
+      },
+      {
+        "id": "camera2",
+        "target": "patch2",
+        "via": null,
+        "port": 6,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          56.9,
+          901,
+          -232
+        ],
+        "externalEndMm": [
+          56.9,
+          2401,
+          -232
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -117,
+          652.875,
+          137.95
+        ],
+        "modeledLengthMm": 2712
+      },
+      {
+        "id": "camera2",
+        "target": "patch2",
+        "via": null,
+        "port": 7,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          63.1,
+          901,
+          -232
+        ],
+        "externalEndMm": [
+          63.1,
+          2401,
+          -232
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -93,
+          652.875,
+          137.95
+        ],
+        "modeledLengthMm": 2694
+      },
+      {
+        "id": "camera2",
+        "target": "patch2",
+        "via": null,
+        "port": 8,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          69.3,
+          901,
+          -232
+        ],
+        "externalEndMm": [
+          69.3,
+          2401,
+          -232
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -76.8,
+          652.875,
+          137.95
+        ],
+        "modeledLengthMm": 2686
+      },
+      {
+        "id": "camera2",
+        "target": "patch2",
+        "via": null,
+        "port": 9,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          50.7,
+          901,
+          -225.8
+        ],
+        "externalEndMm": [
+          50.7,
+          2401,
+          -225.8
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -60.6,
+          652.875,
+          137.95
+        ],
+        "modeledLengthMm": 2650
+      },
+      {
+        "id": "camera2",
+        "target": "patch2",
+        "via": null,
+        "port": 10,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          56.9,
+          901,
+          -225.8
+        ],
+        "externalEndMm": [
+          56.9,
+          2401,
+          -225.8
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -44.4,
+          652.875,
+          137.95
+        ],
+        "modeledLengthMm": 2648
+      },
+      {
+        "id": "camera2",
+        "target": "patch2",
+        "via": null,
+        "port": 11,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          63.1,
+          901,
+          -225.8
+        ],
+        "externalEndMm": [
+          63.1,
+          2401,
+          -225.8
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -28.200000000000003,
+          652.875,
+          137.95
+        ],
+        "modeledLengthMm": 2646
+      },
+      {
+        "id": "camera2",
+        "target": "patch2",
+        "via": null,
+        "port": 12,
+        "diameterMm": 5,
+        "color": "gray",
+        "roofMm": [
+          69.3,
+          901,
+          -225.8
+        ],
+        "externalEndMm": [
+          69.3,
+          2401,
+          -225.8
+        ],
+        "externalLengthMm": 1500,
+        "termination": "IDC",
+        "endpointMm": [
+          -12,
+          652.875,
+          137.95
+        ],
+        "modeledLengthMm": 2634
+      },
+      {
+        "id": "lan",
+        "target": "gigabit",
+        "via": "org3",
+        "port": 1,
+        "diameterMm": 4.3,
+        "color": "gray",
+        "roofMm": [
+          -73.3,
+          901,
+          -237.2
+        ],
+        "externalEndMm": [
+          -165.3,
+          2384.6849772523465,
+          -237.2
+        ],
+        "externalLengthMm": 1500,
+        "termination": "RJ45",
+        "endpointMm": [
+          -126.9,
+          468.87500000000006,
+          240.95
+        ],
+        "modeledLengthMm": 2766
+      },
+      {
+        "id": "lan",
+        "target": "gigabit",
+        "via": "org3",
+        "port": 2,
+        "diameterMm": 4.3,
+        "color": "gray",
+        "roofMm": [
+          -67.1,
+          901,
+          -237.2
+        ],
+        "externalEndMm": [
+          -159.1,
+          2384.6849772523465,
+          -237.2
+        ],
+        "externalLengthMm": 1500,
+        "termination": "RJ45",
+        "endpointMm": [
+          -126.9,
+          482.87500000000006,
+          240.95
+        ],
+        "modeledLengthMm": 2726
+      },
+      {
+        "id": "lan",
+        "target": "gigabit",
+        "via": "org3",
+        "port": 3,
+        "diameterMm": 4.3,
+        "color": "gray",
+        "roofMm": [
+          -60.9,
+          901,
+          -237.2
+        ],
+        "externalEndMm": [
+          -152.9,
+          2384.6849772523465,
+          -237.2
+        ],
+        "externalLengthMm": 1500,
+        "termination": "RJ45",
+        "endpointMm": [
+          -112.9,
+          468.87500000000006,
+          240.95
+        ],
+        "modeledLengthMm": 2759
+      },
+      {
+        "id": "lan",
+        "target": "gigabit",
+        "via": "org3",
+        "port": 4,
+        "diameterMm": 4.3,
+        "color": "gray",
+        "roofMm": [
+          -54.7,
+          901,
+          -237.2
+        ],
+        "externalEndMm": [
+          -146.7,
+          2384.6849772523465,
+          -237.2
+        ],
+        "externalLengthMm": 1500,
+        "termination": "RJ45",
+        "endpointMm": [
+          -112.9,
+          482.87500000000006,
+          240.95
+        ],
+        "modeledLengthMm": 2730
+      },
+      {
+        "id": "lan",
+        "target": "gigabit",
+        "via": "org3",
+        "port": 5,
+        "diameterMm": 4.3,
+        "color": "gray",
+        "roofMm": [
+          -73.3,
+          901,
+          -231
+        ],
+        "externalEndMm": [
+          -165.3,
+          2384.6849772523465,
+          -231
+        ],
+        "externalLengthMm": 1500,
+        "termination": "RJ45",
+        "endpointMm": [
+          -98.9,
+          468.87500000000006,
+          240.95
+        ],
+        "modeledLengthMm": 2782
+      },
+      {
+        "id": "lan",
+        "target": "gigabit",
+        "via": "org3",
+        "port": 6,
+        "diameterMm": 4.3,
+        "color": "gray",
+        "roofMm": [
+          -67.1,
+          901,
+          -231
+        ],
+        "externalEndMm": [
+          -159.1,
+          2384.6849772523465,
+          -231
+        ],
+        "externalLengthMm": 1500,
+        "termination": "RJ45",
+        "endpointMm": [
+          -98.9,
+          482.87500000000006,
+          240.95
+        ],
+        "modeledLengthMm": 2754
+      },
+      {
+        "id": "lan",
+        "target": "gigabit",
+        "via": "org3",
+        "port": 7,
+        "diameterMm": 4.3,
+        "color": "gray",
+        "roofMm": [
+          -60.9,
+          901,
+          -231
+        ],
+        "externalEndMm": [
+          -152.9,
+          2384.6849772523465,
+          -231
+        ],
+        "externalLengthMm": 1500,
+        "termination": "RJ45",
+        "endpointMm": [
+          -84.9,
+          468.87500000000006,
+          240.95
+        ],
+        "modeledLengthMm": 2788
+      },
+      {
+        "id": "lan",
+        "target": "gigabit",
+        "via": "org3",
+        "port": 8,
+        "diameterMm": 4.3,
+        "color": "gray",
+        "roofMm": [
+          -54.7,
+          901,
+          -231
+        ],
+        "externalEndMm": [
+          -146.7,
+          2384.6849772523465,
+          -231
+        ],
+        "externalLengthMm": 1500,
+        "termination": "RJ45",
+        "endpointMm": [
+          -84.9,
+          482.87500000000006,
+          240.95
+        ],
+        "modeledLengthMm": 2760
+      },
+      {
+        "id": "lan",
+        "target": "gigabit",
+        "via": "org3",
+        "port": 9,
+        "diameterMm": 4.3,
+        "color": "gray",
+        "roofMm": [
+          -73.3,
+          901,
+          -224.8
+        ],
+        "externalEndMm": [
+          -165.3,
+          2384.6849772523465,
+          -224.8
+        ],
+        "externalLengthMm": 1500,
+        "termination": "RJ45",
+        "endpointMm": [
+          -67.65,
+          468.87500000000006,
+          240.95
+        ],
+        "modeledLengthMm": 2812
+      },
+      {
+        "id": "lan",
+        "target": "gigabit",
+        "via": "org3",
+        "port": 10,
+        "diameterMm": 4.3,
+        "color": "gray",
+        "roofMm": [
+          -67.1,
+          901,
+          -224.8
+        ],
+        "externalEndMm": [
+          -159.1,
+          2384.6849772523465,
+          -224.8
+        ],
+        "externalLengthMm": 1500,
+        "termination": "RJ45",
+        "endpointMm": [
+          -67.65,
+          482.87500000000006,
+          240.95
+        ],
+        "modeledLengthMm": 2784
+      },
+      {
+        "id": "lan",
+        "target": "gigabit",
+        "via": "org3",
+        "port": 11,
+        "diameterMm": 4.3,
+        "color": "gray",
+        "roofMm": [
+          -60.9,
+          901,
+          -224.8
+        ],
+        "externalEndMm": [
+          -152.9,
+          2384.6849772523465,
+          -224.8
+        ],
+        "externalLengthMm": 1500,
+        "termination": "RJ45",
+        "endpointMm": [
+          -53.65,
+          468.87500000000006,
+          240.95
+        ],
+        "modeledLengthMm": 2818
+      },
+      {
+        "id": "lan",
+        "target": "gigabit",
+        "via": "org3",
+        "port": 12,
+        "diameterMm": 4.3,
+        "color": "gray",
+        "roofMm": [
+          -54.7,
+          901,
+          -224.8
+        ],
+        "externalEndMm": [
+          -146.7,
+          2384.6849772523465,
+          -224.8
+        ],
+        "externalLengthMm": 1500,
+        "termination": "RJ45",
+        "endpointMm": [
+          -53.65,
+          482.87500000000006,
+          240.95
+        ],
+        "modeledLengthMm": 2790
+      }
+    ],
+    "serviceRoutes": [
+      {
+        "switchId": "dahua1",
+        "switchPort": 25,
+        "nvrId": "nvr32",
+        "lan": "lan1",
+        "roof": false,
+        "organizerId": "org1",
+        "organizerEntry": "lower",
+        "organizerSlot": 14,
+        "sourceMm": [
+          -9,
+          691.825,
+          242.13
+        ],
+        "destinationMm": [
+          -77,
+          323.7,
+          -126.1499999761582
+        ],
+        "organizerClearanceMm": {
+          "comb": 2.5583333333333145,
+          "cover": 0.8682199219148301
+        },
+        "centerlineLengthMm": 1484.1,
+        "endToEndLengthMm": 1517.3,
+        "minimumPathBendMm": 10,
+        "sampledMinimumBendMm": 9.958488180259279,
+        "trialLengthMm": 2000
+      },
+      {
+        "switchId": "dahua2",
+        "switchPort": 25,
+        "nvrId": "nvr16",
+        "lan": "lan",
+        "roof": false,
+        "organizerId": "org2",
+        "organizerEntry": "lower",
+        "organizerSlot": 12,
+        "sourceMm": [
+          -9,
+          558.475,
+          242.13
+        ],
+        "destinationMm": [
+          23,
+          419.42500000000007,
+          -79.70000004768377
+        ],
+        "organizerClearanceMm": {
+          "comb": 2.5583333333333145,
+          "cover": 0.16500152587890632
+        },
+        "centerlineLengthMm": 1183.7,
+        "endToEndLengthMm": 1216.9,
+        "minimumPathBendMm": 9,
+        "sampledMinimumBendMm": 9.047605543621131,
+        "trialLengthMm": 1500
+      },
+      {
+        "switchId": "dahua1",
+        "switchPort": 26,
+        "nvrId": null,
+        "lan": null,
+        "roof": true,
+        "organizerId": "org1",
+        "organizerEntry": "lower",
+        "organizerSlot": 15,
+        "sourceMm": [
+          12,
+          691.825,
+          242.13
+        ],
+        "destinationMm": [
+          -42,
+          995,
+          -234
+        ],
+        "organizerClearanceMm": {
+          "comb": 2.5583333333333145,
+          "cover": 0.29728486457116915
+        },
+        "centerlineLengthMm": 1341.2,
+        "endToEndLengthMm": 1372.3,
+        "minimumPathBendMm": 8.7,
+        "sampledMinimumBendMm": 8.696081698168825,
+        "trialLengthMm": 1500
+      },
+      {
+        "switchId": "dahua2",
+        "switchPort": 26,
+        "nvrId": null,
+        "lan": null,
+        "roof": true,
+        "organizerId": "org2",
+        "organizerEntry": "lower",
+        "organizerSlot": 13,
+        "sourceMm": [
+          12,
+          558.475,
+          242.13
+        ],
+        "destinationMm": [
+          -9,
+          995,
+          -220
+        ],
+        "organizerClearanceMm": {
+          "comb": 2.558333333333343,
+          "cover": 0.16500152587884948
+        },
+        "centerlineLengthMm": 1413.4,
+        "endToEndLengthMm": 1444.5,
+        "minimumPathBendMm": 9,
+        "sampledMinimumBendMm": 9.047605543621131,
+        "trialLengthMm": 2000
+      },
+      {
+        "switchId": "gigabit",
+        "switchPort": 16,
+        "nvrId": null,
+        "lan": null,
+        "roof": true,
+        "organizerId": "org3",
+        "organizerEntry": "lower",
+        "organizerSlot": 11,
+        "sourceMm": [
+          -25.65,
+          482.87500000000006,
+          240.95
+        ],
+        "destinationMm": [
+          27,
+          983,
+          -206
+        ],
+        "organizerClearanceMm": {
+          "comb": 2.485687195906078,
+          "cover": 1.1650015258787927
+        },
+        "centerlineLengthMm": 1465.5,
+        "endToEndLengthMm": 1496.6,
+        "minimumPathBendMm": 17.9,
+        "sampledMinimumBendMm": 17.857116204515382,
+        "trialLengthMm": 2000
+      }
+    ],
+    "removedSfpCaps": {
+      "dahua1": [],
+      "dahua2": []
+    },
+    "poeDipPositions": {
+      "dahua1": {
+        "watchdog": false,
+        "extend": false,
+        "vip": false,
+        "isolation": false
+      },
+      "dahua2": {
+        "watchdog": false,
+        "extend": false,
+        "vip": false,
+        "isolation": false
+      }
+    },
+    "links": {
+      "dahua1": true,
+      "dahua2": true
+    },
+    "unpluggedPorts": {
+      "dahua1": [],
+      "dahua2": []
+    },
+    "cordFit": {},
+    "patchCordLengthOptionsMm": [
+      150,
+      250,
+      500,
+      1000,
+      1500,
+      2000,
+      3000
+    ],
+    "patchCordEstimate": {
+      "connectorAllowanceMm": 40.6,
+      "routingAllowanceMm": 30,
+      "shortLengthTolerance": 0.05
+    },
+    "trialInventory": {
+      "dahua1": [
+        {
+          "lengthMm": 250,
+          "count": 7
+        },
+        {
+          "lengthMm": 500,
+          "count": 17
+        }
+      ],
+      "dahua2": [
+        {
+          "lengthMm": 250,
+          "count": 7
+        },
+        {
+          "lengthMm": 500,
+          "count": 5
+        }
+      ],
+      "total": [
+        {
+          "lengthMm": 250,
+          "count": 14
+        },
+        {
+          "lengthMm": 500,
+          "count": 22
+        }
+      ]
+    },
+    "routes": [
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 1,
+        "switchPort": 1,
+        "upperLane": 1,
+        "lowerLane": 1,
+        "centerlineLengthMm": 133.1,
+        "endToEndLengthMm": 173.7,
+        "minimumPathBendMm": 5.8,
+        "sampledMinimumBendMm": 5.803276356451367,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 4.856665455457528,
+          "cover": 5.059849843409265,
+          "comb": 2.5983333333332683
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 2,
+        "switchPort": 2,
+        "upperLane": 2,
+        "lowerLane": 1,
+        "centerlineLengthMm": 122.3,
+        "endToEndLengthMm": 162.9,
+        "minimumPathBendMm": 5.6,
+        "sampledMinimumBendMm": 5.5732981681302824,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 14.465984860407572,
+          "cover": 9.467508883973736,
+          "comb": 0.7976585135904624
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 3,
+        "switchPort": 3,
+        "upperLane": 3,
+        "lowerLane": 2,
+        "centerlineLengthMm": 128.1,
+        "endToEndLengthMm": 168.7,
+        "minimumPathBendMm": 6.2,
+        "sampledMinimumBendMm": 6.233334646466481,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 9.727273025260798,
+          "cover": 4.5016131957659065,
+          "comb": 0.7976210370370178
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 4,
+        "switchPort": 4,
+        "upperLane": 4,
+        "lowerLane": 2,
+        "centerlineLengthMm": 143.2,
+        "endToEndLengthMm": 183.8,
+        "minimumPathBendMm": 5.7,
+        "sampledMinimumBendMm": 5.650298314466778,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 10.59796689367438,
+          "cover": 7.0318107106975605,
+          "comb": 0.14354050504680196
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 5,
+        "switchPort": 5,
+        "upperLane": 5,
+        "lowerLane": 3,
+        "centerlineLengthMm": 145.8,
+        "endToEndLengthMm": 186.4,
+        "minimumPathBendMm": 6,
+        "sampledMinimumBendMm": 6.012211055331828,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 7.372664797254017,
+          "cover": 0.919656132427987,
+          "comb": 0.21965989916915654
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 6,
+        "switchPort": 6,
+        "upperLane": 6,
+        "lowerLane": 3,
+        "centerlineLengthMm": 157.4,
+        "endToEndLengthMm": 198,
+        "minimumPathBendMm": 5.6,
+        "sampledMinimumBendMm": 5.564965436937245,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 12.977629773838101,
+          "cover": 7.686235301237004,
+          "comb": 0.220305139949343
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 7,
+        "switchPort": 7,
+        "upperLane": 7,
+        "lowerLane": 4,
+        "centerlineLengthMm": 154.7,
+        "endToEndLengthMm": 195.3,
+        "minimumPathBendMm": 6,
+        "sampledMinimumBendMm": 5.998407401727402,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 10.331110483756914,
+          "cover": 3.1508855595657796,
+          "comb": 0.13279102421660796
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 8,
+        "switchPort": 8,
+        "upperLane": 8,
+        "lowerLane": 4,
+        "centerlineLengthMm": 172.9,
+        "endToEndLengthMm": 213.5,
+        "minimumPathBendMm": 5.9,
+        "sampledMinimumBendMm": 5.8668947842234225,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 15.45125297363735,
+          "cover": 8.428529950935017,
+          "comb": 0.2203154347779828
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 9,
+        "switchPort": 9,
+        "upperLane": 9,
+        "lowerLane": 5,
+        "centerlineLengthMm": 172.5,
+        "endToEndLengthMm": 213.1,
+        "minimumPathBendMm": 6,
+        "sampledMinimumBendMm": 6.026565383725153,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 9.74031714239892,
+          "cover": 3.8755456626383045,
+          "comb": 0.1617300662195489
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 10,
+        "switchPort": 10,
+        "upperLane": 10,
+        "lowerLane": 5,
+        "centerlineLengthMm": 184.2,
+        "endToEndLengthMm": 224.8,
+        "minimumPathBendMm": 6,
+        "sampledMinimumBendMm": 5.962096422684888,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 11.088889037167759,
+          "cover": 5.583983469069987,
+          "comb": 0.1418553502181306
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 11,
+        "switchPort": 11,
+        "upperLane": 11,
+        "lowerLane": 6,
+        "centerlineLengthMm": 188.1,
+        "endToEndLengthMm": 228.7,
+        "minimumPathBendMm": 5.6,
+        "sampledMinimumBendMm": 5.576769290546512,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 6.7960098508442135,
+          "cover": 2.1209818463285184,
+          "comb": 0.13172733607628298
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 12,
+        "switchPort": 12,
+        "upperLane": 12,
+        "lowerLane": 6,
+        "centerlineLengthMm": 195.7,
+        "endToEndLengthMm": 236.3,
+        "minimumPathBendMm": 6,
+        "sampledMinimumBendMm": 5.959469657504485,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 9.184876855412893,
+          "cover": 4.288525332773339,
+          "comb": 0.13716228713810222
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 13,
+        "switchPort": 13,
+        "upperLane": 13,
+        "lowerLane": 7,
+        "centerlineLengthMm": 205.4,
+        "endToEndLengthMm": 246,
+        "minimumPathBendMm": 5.8,
+        "sampledMinimumBendMm": 5.822851963335791,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 7.709794720451,
+          "cover": 2.968589398533196,
+          "comb": 0.12312913023177031
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 14,
+        "switchPort": 14,
+        "upperLane": 14,
+        "lowerLane": 7,
+        "centerlineLengthMm": 220.2,
+        "endToEndLengthMm": 260.8,
+        "minimumPathBendMm": 6,
+        "sampledMinimumBendMm": 5.953579809095011,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 13.660392809885094,
+          "cover": 7.226540882745655,
+          "comb": 0.1860221419174746
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 15,
+        "switchPort": 15,
+        "upperLane": 15,
+        "lowerLane": 8,
+        "centerlineLengthMm": 225.7,
+        "endToEndLengthMm": 266.3,
+        "minimumPathBendMm": 5.8,
+        "sampledMinimumBendMm": 5.759560467935687,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 7.900686478807599,
+          "cover": 4.829549166083873,
+          "comb": 0.1305776357002393
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 16,
+        "switchPort": 16,
+        "upperLane": 16,
+        "lowerLane": 8,
+        "centerlineLengthMm": 227.6,
+        "endToEndLengthMm": 268.2,
+        "minimumPathBendMm": 5.8,
+        "sampledMinimumBendMm": 5.848449715983167,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 13.134628597803284,
+          "cover": 6.810632887842895,
+          "comb": 0.13509685452778178
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 17,
+        "switchPort": 17,
+        "upperLane": 17,
+        "lowerLane": 9,
+        "centerlineLengthMm": 237.4,
+        "endToEndLengthMm": 278,
+        "minimumPathBendMm": 5.6,
+        "sampledMinimumBendMm": 5.6351872373594105,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 11.178062681234122,
+          "cover": 1.7280627316000188,
+          "comb": 0.1271970543752934
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 18,
+        "switchPort": 18,
+        "upperLane": 18,
+        "lowerLane": 9,
+        "centerlineLengthMm": 249.1,
+        "endToEndLengthMm": 289.7,
+        "minimumPathBendMm": 5.6,
+        "sampledMinimumBendMm": 5.589590845549288,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 14.89060320823934,
+          "cover": 10.956350980914511,
+          "comb": 0.17644249464053588
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 19,
+        "switchPort": 19,
+        "upperLane": 19,
+        "lowerLane": 10,
+        "centerlineLengthMm": 257,
+        "endToEndLengthMm": 297.6,
+        "minimumPathBendMm": 6.4,
+        "sampledMinimumBendMm": 6.443738821522334,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 9.88188300052549,
+          "cover": 3.287106811965375,
+          "comb": 0.1576049263008539
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 20,
+        "switchPort": 20,
+        "upperLane": 20,
+        "lowerLane": 10,
+        "centerlineLengthMm": 275.7,
+        "endToEndLengthMm": 316.3,
+        "minimumPathBendMm": 5.7,
+        "sampledMinimumBendMm": 5.6842717637442775,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 9.528859248357902,
+          "cover": 6.942425136760149,
+          "comb": 0.11537744942128382
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 21,
+        "switchPort": 21,
+        "upperLane": 21,
+        "lowerLane": 11,
+        "centerlineLengthMm": 278.5,
+        "endToEndLengthMm": 319.1,
+        "minimumPathBendMm": 5.6,
+        "sampledMinimumBendMm": 5.567551447322942,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 10.364478324334938,
+          "cover": 2.426123356891123,
+          "comb": 0.13528591051850294
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 22,
+        "switchPort": 22,
+        "upperLane": 22,
+        "lowerLane": 11,
+        "centerlineLengthMm": 286.5,
+        "endToEndLengthMm": 327.1,
+        "minimumPathBendMm": 5.6,
+        "sampledMinimumBendMm": 5.6286664725421165,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 12.488548090587086,
+          "cover": 7.3352445091043785,
+          "comb": 0.13696186861460638
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 23,
+        "switchPort": 23,
+        "upperLane": 23,
+        "lowerLane": 12,
+        "centerlineLengthMm": 299.8,
+        "endToEndLengthMm": 340.4,
+        "minimumPathBendMm": 5.7,
+        "sampledMinimumBendMm": 5.683273258793933,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 9.518419575462998,
+          "cover": 1.494766866785667,
+          "comb": 0.1343072562901302
+        }
+      },
+      {
+        "patchId": "patch1",
+        "switchId": "dahua1",
+        "patchPort": 24,
+        "switchPort": 24,
+        "upperLane": 24,
+        "lowerLane": 12,
+        "centerlineLengthMm": 312.9,
+        "endToEndLengthMm": 353.5,
+        "minimumPathBendMm": 5.7,
+        "sampledMinimumBendMm": 5.6852343174718145,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 8.595731811794337,
+          "cover": 7.740597372799136,
+          "comb": 0.7676639681107185
+        }
+      },
+      {
+        "patchId": "patch2",
+        "switchId": "dahua2",
+        "patchPort": 1,
+        "switchPort": 1,
+        "upperLane": 1,
+        "lowerLane": 1,
+        "centerlineLengthMm": 122.1,
+        "endToEndLengthMm": 162.7,
+        "minimumPathBendMm": 6.1,
+        "sampledMinimumBendMm": 6.051752558807386,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 6.781154781858542,
+          "cover": 3.2664567314535202,
+          "comb": 2.5983333333332683
+        }
+      },
+      {
+        "patchId": "patch2",
+        "switchId": "dahua2",
+        "patchPort": 2,
+        "switchPort": 2,
+        "upperLane": 2,
+        "lowerLane": 1,
+        "centerlineLengthMm": 129.2,
+        "endToEndLengthMm": 169.8,
+        "minimumPathBendMm": 6.5,
+        "sampledMinimumBendMm": 6.523741555741822,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 11.71503471886995,
+          "cover": 9.154422222181127,
+          "comb": 0.9279237260674327
+        }
+      },
+      {
+        "patchId": "patch2",
+        "switchId": "dahua2",
+        "patchPort": 3,
+        "switchPort": 3,
+        "upperLane": 3,
+        "lowerLane": 2,
+        "centerlineLengthMm": 127.1,
+        "endToEndLengthMm": 167.7,
+        "minimumPathBendMm": 6.7,
+        "sampledMinimumBendMm": 6.699135412883859,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 11.630439379905352,
+          "cover": 4.129174559845409,
+          "comb": 1.0916025665611624
+        }
+      },
+      {
+        "patchId": "patch2",
+        "switchId": "dahua2",
+        "patchPort": 4,
+        "switchPort": 4,
+        "upperLane": 4,
+        "lowerLane": 2,
+        "centerlineLengthMm": 137.5,
+        "endToEndLengthMm": 178.1,
+        "minimumPathBendMm": 5.9,
+        "sampledMinimumBendMm": 5.8888646393209125,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 13.75771510217386,
+          "cover": 9.735696898650147,
+          "comb": 0.23450972070679213
+        }
+      },
+      {
+        "patchId": "patch2",
+        "switchId": "dahua2",
+        "patchPort": 5,
+        "switchPort": 5,
+        "upperLane": 5,
+        "lowerLane": 3,
+        "centerlineLengthMm": 141.7,
+        "endToEndLengthMm": 182.3,
+        "minimumPathBendMm": 6.4,
+        "sampledMinimumBendMm": 6.397425591042212,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 7.3817749716636305,
+          "cover": 5.540210482795037,
+          "comb": 0.1723904355448083
+        }
+      },
+      {
+        "patchId": "patch2",
+        "switchId": "dahua2",
+        "patchPort": 6,
+        "switchPort": 6,
+        "upperLane": 6,
+        "lowerLane": 3,
+        "centerlineLengthMm": 149.8,
+        "endToEndLengthMm": 190.4,
+        "minimumPathBendMm": 6.1,
+        "sampledMinimumBendMm": 6.073312609346774,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 14.50502806654613,
+          "cover": 9.16694986145708,
+          "comb": 0.1656762202251945
+        }
+      },
+      {
+        "patchId": "patch2",
+        "switchId": "dahua2",
+        "patchPort": 7,
+        "switchPort": 7,
+        "upperLane": 7,
+        "lowerLane": 4,
+        "centerlineLengthMm": 154.2,
+        "endToEndLengthMm": 194.8,
+        "minimumPathBendMm": 6.8,
+        "sampledMinimumBendMm": 6.845453534723073,
+        "trialLengthMm": 250,
+        "clearanceLowerBoundMm": {
+          "door": 9.589470461385089,
+          "cover": 5.113696737351057,
+          "comb": 0.21075908443298189
+        }
+      },
+      {
+        "patchId": "patch2",
+        "switchId": "dahua2",
+        "patchPort": 8,
+        "switchPort": 8,
+        "upperLane": 8,
+        "lowerLane": 4,
+        "centerlineLengthMm": 169,
+        "endToEndLengthMm": 209.6,
+        "minimumPathBendMm": 5.6,
+        "sampledMinimumBendMm": 5.589833548856892,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 15.17746135792528,
+          "cover": 9.54246600041146,
+          "comb": 1.7414676832239708
+        }
+      },
+      {
+        "patchId": "patch2",
+        "switchId": "dahua2",
+        "patchPort": 9,
+        "switchPort": 9,
+        "upperLane": 9,
+        "lowerLane": 5,
+        "centerlineLengthMm": 176.6,
+        "endToEndLengthMm": 217.2,
+        "minimumPathBendMm": 6.4,
+        "sampledMinimumBendMm": 6.399805408048824,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 8.009510895078575,
+          "cover": 0.8855650082642716,
+          "comb": 0.14057195955218751
+        }
+      },
+      {
+        "patchId": "patch2",
+        "switchId": "dahua2",
+        "patchPort": 10,
+        "switchPort": 10,
+        "upperLane": 10,
+        "lowerLane": 5,
+        "centerlineLengthMm": 186.7,
+        "endToEndLengthMm": 227.3,
+        "minimumPathBendMm": 5.6,
+        "sampledMinimumBendMm": 5.588767482174159,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 13.401009140567977,
+          "cover": 7.2239985631015005,
+          "comb": 0.1731022780872298
+        }
+      },
+      {
+        "patchId": "patch2",
+        "switchId": "dahua2",
+        "patchPort": 11,
+        "switchPort": 11,
+        "upperLane": 11,
+        "lowerLane": 6,
+        "centerlineLengthMm": 197.7,
+        "endToEndLengthMm": 238.3,
+        "minimumPathBendMm": 5.6,
+        "sampledMinimumBendMm": 5.571316746465421,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 7.42742747701915,
+          "cover": 1.617002148116185,
+          "comb": 0.15972427826654692
+        }
+      },
+      {
+        "patchId": "patch2",
+        "switchId": "dahua2",
+        "patchPort": 12,
+        "switchPort": 12,
+        "upperLane": 12,
+        "lowerLane": 6,
+        "centerlineLengthMm": 198.9,
+        "endToEndLengthMm": 239.5,
+        "minimumPathBendMm": 6,
+        "sampledMinimumBendMm": 5.9864806938468575,
+        "trialLengthMm": 500,
+        "clearanceLowerBoundMm": {
+          "door": 13.822379388136609,
+          "cover": 7.338882694684284,
+          "comb": 0.16580839396775507
+        }
+      }
+    ]
+  },
+  "mounting": {
+    "railCenterSpacingMm": 465.1,
+    "railOpeningWidthMm": 451,
+    "eiaHolePitchMm": [
+      15.875,
+      15.875,
+      12.7
+    ],
+    "nvr32FlangeVariant": "stock",
+    "rackFastenerKit": {
+      "sku": "TRC-M6x16-s20",
+      "shankLengthMm": 16,
+      "photoFit": true,
+      "modeledWasherOutsideDiameterMm": 12.5,
+      "source": "https://ekfgroup.com/ru/catalog/products/komplekt-vint-shajba-gajka-m6-15-teracom"
+    },
+    "rackWasherFit": {
+      "diameterMm": 12.5,
+      "modelDiameterMm": 12.5,
+      "seats": 60,
+      "minimumGapMm": 0.2,
+      "overlaps": []
+    },
+    "nvrInspection": {
+      "lower": "nvr32",
+      "upper": "nvr16",
+      "rows": [
+        {
+          "unit": 7,
+          "row": "верхнее",
+          "yMm": 354.80000000000007,
+          "axisClear": true,
+          "squareClear": false,
+          "washerClear": false,
+          "blockedBy": [
+            {
+              "id": "nvr32",
+              "name": "Hikvision DS-7732NI-M4",
+              "side": "left"
+            },
+            {
+              "id": "nvr32",
+              "name": "Hikvision DS-7732NI-M4",
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "unit": 8,
+          "row": "среднее",
+          "yMm": 383.37500000000006,
+          "axisClear": false,
+          "squareClear": false,
+          "washerClear": false,
+          "blockedBy": [
+            {
+              "id": "ventBlank2",
+              "name": "SYSMATRIX BP 0018.900 №2",
+              "side": "left"
+            },
+            {
+              "id": "ventBlank2",
+              "name": "SYSMATRIX BP 0018.900 №2",
+              "side": "right"
+            }
+          ]
+        }
+      ],
+      "fullyClearRows": 0,
+      "m4DoorClearanceMm": 11.168134665489198
+    },
+    "q2RackSpacing": {
+      "minimumMm": 20,
+      "source": "https://us-legacy.hikvision.com/en/system/files_force/manual/qsg_ds-76xxni-qxxp_062618na.pdf?download=1#page=7",
+      "above": {
+        "id": "gigabit",
+        "name": "Dahua DH-SG1016",
+        "mm": 0.2,
+        "shortfallMm": 19.8,
+        "meetsGuide": false
+      },
+      "below": {
+        "id": "nvr32",
+        "name": "Hikvision DS-7732NI-M4",
+        "mm": 49.125,
+        "shortfallMm": 0,
+        "meetsGuide": true
+      }
+    },
+    "frontDoorInspection": {
+      "closedFrameMm": {
+        "leafHeight": 822,
+        "topSeam": 3.5,
+        "bottomSeam": 3.5,
+        "roofApron": 20,
+        "roofHem": 6,
+        "roofSlopeRise": 16,
+        "roofSlopeRun": 19,
+        "roofOverhang": 1.5
+      },
+      "frameBasis": "photo-reconstruction",
+      "equipment": {
+        "mm": 5.649999957084674,
+        "part": "W&T WT-2049A №1",
+        "doorSurface": "внутренний прижим стекла"
+      },
+      "assembly": {
+        "mm": 5.46436248756396,
+        "part": "патч-корд 1-й группы, порт 1",
+        "doorSurface": "внутренний прижим стекла"
+      }
+    },
+    "modelDepthMm": {
+      "frontToWallMm": 539.25,
+      "rearToWallMm": 61.25
+    },
+    "measuredDepthMm": {
+      "frontToWallMm": null,
+      "rearToWallMm": null
+    },
+    "measuredDepthFit": null
+  },
+  "mass": {
+    "itemsKg": 34.082,
+    "supportsKg": 1.63,
+    "equipmentKg": 35.712,
+    "cabinetKg": 27.4,
+    "assemblyKg": 63.112,
+    "capacityKg": 60,
+    "remainingKg": 24.287999999999997,
+    "excluded": [
+      "pdu8",
+      "fan",
+      "hdd",
+      "patch-cords",
+      "din-blanking-modules"
+    ]
+  },
+  "equipment": [
+    {
+      "id": "fan",
+      "u": 18,
+      "visible": true,
+      "mounting": "temporary-placeholder-no-mounting-detail",
+      "rearServiceClearance": {
+        "wallMm": 285.5,
+        "availableMm": 285.5,
+        "limit": "rear-panel"
+      },
+      "bodySizeMm": {
+        "width": 410,
+        "depth": 250,
+        "height": 55
+      },
+      "mountedSizeMm": {
+        "width": 410,
+        "depth": 250,
+        "height": 55
+      },
+      "massKg": null
+    },
+    {
+      "id": "ventBlank2",
+      "u": 8,
+      "visible": true,
+      "mounting": "integral-false-panel-flanges",
+      "rearServiceClearance": {
+        "wallMm": 535.9,
+        "availableMm": 535.9,
+        "limit": "rear-panel"
+      },
+      "bodySizeMm": {
+        "width": 490,
+        "depth": 5,
+        "height": 44.5
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 18.4,
+        "height": 48.475
+      },
+      "massKg": 0.192
+    },
+    {
+      "id": "patch1",
+      "u": 17,
+      "visible": true,
+      "mounting": "integral-chassis-slots-direct-to-rails",
+      "rearServiceClearance": {
+        "wallMm": 435.5,
+        "availableMm": 435.5,
+        "limit": "rear-panel"
+      },
+      "bodySizeMm": {
+        "width": 482,
+        "depth": 100,
+        "height": 44.45
+      },
+      "mountedSizeMm": {
+        "width": 482,
+        "depth": 109.05,
+        "height": 47.15
+      },
+      "massKg": 1.4
+    },
+    {
+      "id": "org1",
+      "u": 16,
+      "visible": true,
+      "mounting": "formed-organizer-cheeks-with-rack-flanges",
+      "rearServiceClearance": {
+        "wallMm": 539.7,
+        "availableMm": 539.7,
+        "limit": "rear-panel"
+      },
+      "bodySizeMm": {
+        "width": 482.6,
+        "depth": 39.65,
+        "height": 44.45
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 52.75,
+        "height": 44.25
+      },
+      "massKg": 0.7
+    },
+    {
+      "id": "dahua1",
+      "u": 15,
+      "visible": true,
+      "mounting": "chassis-mounted-rack-ear-reconstruction",
+      "rearServiceClearance": {
+        "wallMm": 315.5,
+        "availableMm": 315.5,
+        "limit": "rear-panel"
+      },
+      "bodySizeMm": {
+        "width": 440,
+        "depth": 220,
+        "height": 43.7
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 233.62,
+        "height": 46.775
+      },
+      "massKg": 2.47
+    },
+    {
+      "id": "patch2",
+      "u": 14,
+      "visible": true,
+      "mounting": "integral-chassis-slots-direct-to-rails",
+      "rearServiceClearance": {
+        "wallMm": 435.5,
+        "availableMm": 435.5,
+        "limit": "rear-panel"
+      },
+      "bodySizeMm": {
+        "width": 482,
+        "depth": 100,
+        "height": 44.45
+      },
+      "mountedSizeMm": {
+        "width": 482,
+        "depth": 109.05,
+        "height": 47.15
+      },
+      "massKg": 1.4
+    },
+    {
+      "id": "org2",
+      "u": 13,
+      "visible": true,
+      "mounting": "formed-organizer-cheeks-with-rack-flanges",
+      "rearServiceClearance": {
+        "wallMm": 539.7,
+        "availableMm": 539.7,
+        "limit": "rear-panel"
+      },
+      "bodySizeMm": {
+        "width": 482.6,
+        "depth": 39.65,
+        "height": 44.45
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 52.75,
+        "height": 44.25
+      },
+      "massKg": 0.7
+    },
+    {
+      "id": "org3",
+      "u": 11,
+      "visible": true,
+      "mounting": "formed-organizer-cheeks-with-rack-flanges",
+      "rearServiceClearance": {
+        "wallMm": 539.7,
+        "availableMm": 539.7,
+        "limit": "rear-panel"
+      },
+      "bodySizeMm": {
+        "width": 482.6,
+        "depth": 39.65,
+        "height": 44.45
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 52.75,
+        "height": 44.25
+      },
+      "massKg": 0.7
+    },
+    {
+      "id": "dahua2",
+      "u": 12,
+      "visible": true,
+      "mounting": "chassis-mounted-rack-ear-reconstruction",
+      "rearServiceClearance": {
+        "wallMm": 315.5,
+        "availableMm": 315.5,
+        "limit": "rear-panel"
+      },
+      "bodySizeMm": {
+        "width": 440,
+        "depth": 220,
+        "height": 43.7
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 233.62,
+        "height": 46.775
+      },
+      "massKg": 2.47
+    },
+    {
+      "id": "gigabit",
+      "u": 10,
+      "visible": true,
+      "mounting": "chassis-mounted-rack-ear-reconstruction",
+      "rearServiceClearance": {
+        "wallMm": 380.5,
+        "availableMm": 380.5,
+        "limit": "rear-panel"
+      },
+      "bodySizeMm": {
+        "width": 440,
+        "depth": 155,
+        "height": 43.7
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 164.85,
+        "height": 47.575
+      },
+      "massKg": 1.63
+    },
+    {
+      "id": "nvr16",
+      "u": 9,
+      "visible": true,
+      "mounting": "device-finish-chassis-ears",
+      "rearServiceClearance": {
+        "wallMm": 220.5,
+        "availableMm": 220.5,
+        "limit": "rear-panel"
+      },
+      "bodySizeMm": {
+        "width": 385,
+        "depth": 315,
+        "height": 52
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 327.45,
+        "height": 52
+      },
+      "massKg": 2.6
+    },
+    {
+      "id": "nvr32",
+      "u": 6,
+      "visible": true,
+      "mounting": "manufacturer-side-mount-plates-with-three-screw-triangle",
+      "rearServiceClearance": {
+        "wallMm": 173.5,
+        "availableMm": 173.5,
+        "limit": "rear-panel"
+      },
+      "bodySizeMm": {
+        "width": 440,
+        "depth": 389,
+        "height": 72
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 398.707,
+        "height": 72
+      },
+      "massKg": 5
+    },
+    {
+      "id": "din",
+      "u": 3,
+      "visible": true,
+      "mounting": "integral-din-panel-flanges",
+      "rearServiceClearance": {
+        "wallMm": 468.6,
+        "availableMm": 387.05,
+        "limit": "pdu8"
+      },
+      "bodySizeMm": {
+        "width": 482.6,
+        "depth": 75,
+        "height": 133
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 81.05,
+        "height": 133
+      },
+      "massKg": 2.42
+    },
+    {
+      "id": "ups",
+      "u": 1,
+      "visible": true,
+      "mounting": "device-finish-chassis-ears",
+      "rearServiceClearance": {
+        "wallMm": 225.5,
+        "availableMm": 225.5,
+        "limit": "rear-panel"
+      },
+      "bodySizeMm": {
+        "width": 438,
+        "depth": 310,
+        "height": 86
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 322.35,
+        "height": 87.35
+      },
+      "massKg": 12.4
+    }
+  ],
+  "auxiliaryEquipment": [
+    {
+      "id": "pdu8",
+      "mounted": true,
+      "outlets": 8,
+      "bodySizeMm": {
+        "width": 430,
+        "height": 44,
+        "depth": 34
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 35.05,
+        "height": 44.25
+      },
+      "rearClearance": {
+        "wallMm": 46.5,
+        "availableMm": 45.49999999403951,
+        "limit": "rear-cable-cover"
+      },
+      "socketClearance": {
+        "probeWidthMm": 38,
+        "probeHeightMm": 38,
+        "results": [
+          {
+            "number": 1,
+            "availableMm": 387.05,
+            "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
+          },
+          {
+            "number": 2,
+            "availableMm": 387.05,
+            "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
+          },
+          {
+            "number": 3,
+            "availableMm": 387.05,
+            "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
+          },
+          {
+            "number": 4,
+            "availableMm": 387.05,
+            "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
+          },
+          {
+            "number": 5,
+            "availableMm": 387.05,
+            "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
+          },
+          {
+            "number": 6,
+            "availableMm": 387.05,
+            "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
+          },
+          {
+            "number": 7,
+            "availableMm": 387.05,
+            "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
+          },
+          {
+            "number": 8,
+            "availableMm": 387.05,
+            "limit": "ЦМО PS-3U · ZJBeny + DEKRON + Welrok + 2× Legrand"
+          }
+        ]
+      },
+      "location": "horizontal across the lower rear, directly above the UPS",
+      "mounting": "end brackets span between both lower rear vertical posts; exact PDU model not specified"
+    },
+    {
+      "id": "support-nvr32",
+      "supports": "nvr32",
+      "u": 6,
+      "quantity": 1,
+      "model": "AD-TEK ADRMSB-150",
+      "source": "https://network-cabs.co.uk/product/ad-tek-network-cabs-1u-short-shelf-rear-19-inch-rack-mount-support-kit-150mm-deep-119",
+      "depthMm": 150,
+      "massKg": 0.45,
+      "massEstimated": true,
+      "fit": {
+        "status": "rear-support-fit-candidate",
+        "shelfTopMm": 274.25,
+        "overlapMm": 35.80000000000001,
+        "spacerMm": 6.449999999999989,
+        "padWidthMm": 22,
+        "padLengthMm": 26.80000000000001,
+        "contactType": "spacer",
+        "contactWidthMm": 22,
+        "contactLengthMm": 26.80000000000001
+      }
+    },
+    {
+      "id": "support-ups",
+      "supports": "ups",
+      "u": 1,
+      "quantity": 1,
+      "model": "Eaton SmartRack 4POSTRAILKITWM",
+      "source": "https://www.eaton.com/us/en-us/skuPage.4POSTRAILKITWM.html",
+      "massKg": 1.18,
+      "depthMm": 478,
+      "mountRangeMm": [
+        368.29999999999995,
+        596.9
+      ],
+      "fit": {
+        "status": "modeled-slot-alignment",
+        "rowsMm": [
+          -38.1,
+          -22.225,
+          -6.350000000000001
+        ],
+        "shelfTopMm": 51.449999999999996,
+        "verticalGapMm": 0,
+        "sideClearanceMm": 3.25,
+        "contactWidthMm": 18.94999999999999,
+        "contactLengthMm": 288.75,
+        "contactAreaPerRailMm2": 4936.812499999995
+      }
+    }
+  ]
+}

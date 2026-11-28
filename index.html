@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RackLab · 18U</title>
+  <link rel="icon" type="image/svg+xml" href="assets/racklab-favicon.svg">
+  <link rel="stylesheet" href="src/style.css?v=racklab-20261128-398">
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="project-sidebar" class="sidebar" aria-label="Параметры проекта">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"><span class="rack-icon"><i></i><i></i><i></i></span></span>
+        <div><b>RACKLAB</b><small>ИНЖЕНЕРНАЯ 3D-МОДЕЛЬ</small></div>
+        <button id="sidebar-close" class="sidebar-close icon-button" type="button" aria-label="Закрыть панель состава">×</button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="project-card">
+          <h2>Телекоммуникационный шкаф</h2>
+          <p>ExeGate EC-WM <span>·</span> 18U <span>·</span> 600 × 600 мм</p>
+        </div>
+
+        <section class="panel-section" aria-labelledby="overview-title">
+          <div class="section-heading">
+            <div><h2 id="overview-title">Обзор</h2><p>Состав и нагрузка шкафа</p></div>
+          </div>
+          <div class="stats stats-primary">
+            <div class="metric"><small>ЗАНЯТО В СТОЙКЕ</small><b id="fill">—</b></div>
+            <div class="metric"><small>УЧТЁННАЯ МАССА</small><b id="mass">—</b><i>оборудование и опоры</i></div>
+            <div class="metric"><small>ЗАПАС ДО 60 КГ</small><b id="reserve">—</b><i>без PDU, HDD, вентблока, патч-кордов и DIN-заглушек</i></div>
+            <div class="metric"><small>МАССА СБОРКИ ПО РАСЧЁТУ</small><b id="assembly-mass">—</b><i>вместе с корпусом 27,4 кг</i></div>
+          </div>
+          <details class="summary-more" id="electrical-summary">
+            <summary>Электрические показатели</summary>
+            <div class="stats stats-secondary">
+              <div class="metric"><small>PoE-БЮДЖЕТ УСТРОЙСТВ</small><b id="poe-budget">—</b><i id="poe-note">коммутаторы и NVR</i></div>
+              <div class="metric"><small>ПАСПОРТНЫЙ СЦЕНАРИЙ</small><b id="known-load">—</b><i id="known-load-note">оценка по паспортам</i></div>
+              <div class="metric"><small>ПРЕДЕЛ МОЩНОСТИ ИБП</small><b id="ups-capacity">—</b><i>по паспорту, активная мощность</i></div>
+              <div class="metric"><small>ОЦЕНКА ЗАГРУЗКИ ИБП</small><b id="ups-utilization">—</b><i id="ups-utilization-note">по известным паспортным нагрузкам</i></div>
+            </div>
+            <div class="rear-cable-fields poe-planning">
+              <label>PoE №1 · Вт на порт<input id="poe-load-dahua1" type="number" min="0" step="any" inputmode="decimal" aria-describedby="poe-result-dahua1"></label>
+              <label>PoE №2 · Вт на порт<input id="poe-load-dahua2" type="number" min="0" step="any" inputmode="decimal" aria-describedby="poe-result-dahua2"></label>
+            </div>
+            <p class="hint poe-result" id="poe-result-dahua1" role="status"></p>
+            <p class="hint poe-result" id="poe-result-dahua2" role="status"></p>
+            <p class="hint">Введите расчётную мощность на один подключённый порт. Нагрузка отображается на шкале Dahua в 3D. Бюджет составляет 240 Вт на коммутатор, до 90 Вт на портах 1–2 и до 30 Вт на портах 3–24.</p>
+          </details>
+          <details class="summary-more" id="patch-cord-inventory">
+            <summary>Патч-корды для примерки</summary>
+            <div class="rack-depth-content">
+              <div id="patch-cord-inventory-result" aria-live="polite"></div>
+              <p class="hint">Учитываются подключённые штекеры. Номиналы рассчитаны по длине трасс. Допустимый радиус и диаметр проверяются в карточке органайзера.</p>
+            </div>
+          </details>
+          <details class="summary-more" id="rack-depth-check">
+            <summary>Монтажная глубина и опоры</summary>
+            <div class="rack-depth-content">
+              <p class="hint" id="rack-depth-model"></p>
+              <div class="prop"><span>Ширина двери</span><b id="front-door-width"></b></div>
+              <div class="prop"><span>Швы закрытой двери в модели</span><b id="front-door-head"></b></div>
+              <div class="prop"><span>Отбортовка под скосом по фото</span><b id="front-door-apron"></b></div>
+              <div class="prop"><span>Скос крыши по фото</span><b id="front-door-slope"></b></div>
+              <div class="prop"><span>До закрытой двери от оборудования</span><b id="front-door-equipment"></b></div>
+              <div class="prop"><span>До закрытой двери с патч-кордами</span><b id="front-door-assembly"></b></div>
+              <div class="rear-cable-fields">
+                <label>Передние профили до стенки, мм<input id="measured-front-depth" type="number" min="0" step="any" inputmode="decimal"></label>
+                <label>Задние профили до стенки, мм<input id="measured-rear-depth" type="number" min="0" step="any" inputmode="decimal"></label>
+              </div>
+              <p class="hint">Измерьте от лицевой плоскости каждой пары до внутренней плоскости задней стенки.</p>
+              <button id="use-model-depth" class="secondary" type="button">Подставить размеры модели</button>
+              <div id="rack-depth-result" aria-live="polite"></div>
+            </div>
+          </details>
+          <details class="summary-more" id="rack-washer-check">
+            <summary>Посадка шайб EKF TERACOM</summary>
+            <div class="rack-depth-content">
+              <label class="rear-fit-port">Наружный диаметр шайбы, мм<input id="rack-washer-diameter" type="number" min="6.5" max="40" step="any" inputmode="decimal" value="12.5"></label>
+              <div id="rack-washer-result" aria-live="polite"></div>
+              <p class="hint">Проверка по габаритам шайб TERACOM в установленном положении. Можно ввести замер реальной шайбы. Высота чашки взята из модели.</p>
+            </div>
+          </details>
+          <details class="summary-more" id="pdu-socket-fit">
+            <summary>Место под вилки заднего PDU</summary>
+            <div class="rack-depth-content">
+              <div class="rear-cable-fields">
+                <label>Ширина вилки, мм<input id="pdu-plug-width" type="number" min="1" step="any" inputmode="decimal"></label>
+                <label>Высота вилки, мм<input id="pdu-plug-height" type="number" min="1" step="any" inputmode="decimal"></label>
+                <label>Вылет вилки, мм<input id="pdu-plug-depth" type="number" min="0" step="any" inputmode="decimal"></label>
+                <label>Запас на изгиб, мм<input id="pdu-plug-bend" type="number" min="0" step="any" inputmode="decimal"></label>
+              </div>
+              <p id="pdu-plug-summary" class="hint"></p>
+              <div id="pdu-socket-results" aria-live="polite"></div>
+              <button id="pdu-socket-view" class="secondary" type="button">Посмотреть PDU</button>
+              <p class="hint">Розетки пронумерованы слева направо при взгляде на их лицевую сторону. Размеры PDU оценочные.</p>
+            </div>
+          </details>
+          <details class="summary-more" id="router-fit">
+            <summary>Место под роутер</summary>
+            <div class="rack-depth-content">
+              <label class="rear-fit-port">За коммутатором<select id="router-host"></select></label>
+              <div class="rear-cable-fields">
+                <label>Ширина, мм<input id="router-width" type="number" min="1" step="any" inputmode="decimal"></label>
+                <label>Высота, мм<input id="router-height" type="number" min="1" step="any" inputmode="decimal"></label>
+                <label>Глубина, мм<input id="router-depth" type="number" min="1" step="any" inputmode="decimal"></label>
+                <label>Запас спереди, мм<input id="router-front-gap" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+                <label>Запас сзади, мм<input id="router-rear-gap" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+                <label>Запас с каждой стороны, мм<input id="router-side-gap" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+              </div>
+              <div id="router-fit-result" aria-live="polite"></div>
+              <div id="router-cooling-result" class="hint" aria-live="polite"></div>
+              <button type="button" id="router-fit-view" class="secondary" disabled>Посмотреть сзади</button>
+              <p class="hint">Учитывайте выступы корпуса и зазоры под штекеры. Фиолетовый контур в 3D отмечает решётки, у которых уменьшился прямой зазор. Фактическое охлаждение зависит от воздушного потока.</p>
+            </div>
+          </details>
+        </section>
+
+        <section class="panel-section equipment-section" aria-labelledby="equipment-title">
+          <div class="section-heading">
+            <div><h2 id="equipment-title">Оборудование</h2><p>Нажмите на устройство, чтобы выбрать его</p></div>
+            <span class="count-pill" id="count">14</span>
+          </div>
+          <label class="equipment-search"><span aria-hidden="true">⌕</span><input id="device-search" type="search" placeholder="Найти модель или устройство" aria-label="Найти оборудование"></label>
+          <div id="device-list" class="device-list"></div>
+        </section>
+
+        <section class="panel-section properties" aria-labelledby="properties-title">
+          <div class="section-heading"><div><h2 id="properties-title">Свойства</h2><p>Размеры, крепление и паспортные данные</p></div></div>
+          <div id="details"><p class="hint">Выберите устройство в списке или на модели.</p></div>
+        </section>
+      </div>
+
+      <div class="sidebar-foot"><span class="status-dot"></span><span>Предварительная схема</span><span class="unit-tag">мм</span></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="workspace-identity">
+          <span class="mark workspace-mark" aria-hidden="true"><span class="rack-icon"><i></i><i></i><i></i></span></span>
+          <div class="title-block">
+            <div class="breadcrumb">RACKLAB <span>/</span> 3D-КОНФИГУРАТОР</div>
+            <h1>Шкаф ExeGate EC-WM · 18U</h1>
+          </div>
+        </div>
+        <div class="actions" aria-label="Файлы проекта">
+          <button id="sidebar-toggle" class="secondary panel-toggle" aria-expanded="true" aria-controls="project-sidebar" title="Свернуть панель состава">Свернуть панель</button>
+          <button id="fullscreen-toggle" class="secondary" type="button" aria-label="Открыть шкаф на весь экран" title="Открыть шкаф на весь экран">На весь экран</button>
+          <button id="reset" class="icon-button" title="Сбросить вид" aria-label="Сбросить вид">↺</button>
+          <details class="file-menu" name="rack-controls">
+            <summary class="secondary">Файлы</summary>
+            <div class="file-menu-content">
+              <button id="save" class="secondary">Скачать JSON</button>
+              <label class="secondary upload">Загрузить JSON<input id="load" type="file" accept=".json,application/json"></label>
+              <button id="glb" class="secondary" title="Сформировать и скачать 3D-модель">Экспорт GLB</button>
+              <button id="png" class="primary">Сохранить PNG</button>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="Управление 3D-моделью">
+        <div class="toolbar-row view-row">
+          <div class="control-heading"><b>Ракурс</b></div>
+          <div class="views" role="group" aria-label="Ракурс шкафа">
+            <button data-view="iso" class="active">3D</button>
+            <button data-view="front">Спереди</button>
+            <button data-view="side">Справа</button>
+            <button data-view="side-left">Слева</button>
+            <button data-view="top">Сверху</button>
+            <button data-view="bottom">Снизу</button>
+            <button data-view="rear">Сзади</button>
+            <button data-view="roof">Узел крыши</button>
+            <button data-view="looms">Косы 1,5 м</button>
+            <button data-view="hinge">Штифт двери</button>
+            <button data-view="pdu">Задний PDU</button>
+          </div>
+          <label class="compact-view">Ракурс<select id="compact-view"></select></label>
+          <button id="rear-fit-return" type="button" hidden>Вернуться к шкафу</button>
+        </div>
+        <div class="toolbar-row option-row">
+          <details class="control-disclosure" name="rack-controls">
+            <summary><span class="disclosure-icon" aria-hidden="true">▤</span><span>Корпус и панели</span></summary>
+            <div class="control-content">
+              <button id="empty-cabinet-toggle" type="button">Показать пустой шкаф</button>
+              <button id="door-toggle">Открыть дверь</button>
+              <label class="door-angle-control">Угол двери<input id="door-angle" type="range" min="0" max="180" step="1" value="0"><output id="door-angle-value" for="door-angle">0°</output></label>
+              <button id="door-side-toggle">Штифты справа</button>
+              <button id="door-remove-toggle">Убрать дверь</button>
+              <button id="side-left-toggle">Снять левую боковину</button>
+              <button id="side-right-toggle">Снять правую боковину</button>
+              <button id="rear-toggle" type="button" title="Переключает видимость стенки для осмотра внутренней части шкафа">Скрыть заднюю стенку</button>
+              <button id="rear-entry-toggle">Открыть вводы задней стенки</button>
+              <button id="roof-entry-toggle">Открыть ввод крыши</button>
+              <button id="base-entry-toggle">Открыть ввод основания</button>
+              <button id="organizer-cover-toggle">Снять крышки органайзеров</button>
+              <button id="din-cover-toggle" type="button">Снять крышку DIN-панели</button>
+            </div>
+          </details>
+          <details class="control-disclosure" name="rack-controls">
+            <summary><span class="disclosure-icon" aria-hidden="true">◉</span><span>Слои</span></summary>
+            <div class="control-content display-options">
+              <label><input id="glass" type="checkbox" checked> Стекло</label>
+              <label><input id="rack-profiles-layer" type="checkbox" checked> Монтажные профили</label>
+              <label><input id="rack-fasteners-layer" type="checkbox" checked> Стоечный крепёж M6</label>
+              <label><input id="patch-cords" type="checkbox" checked> Показать патч-корды PoE №1 · 24</label>
+              <label><input id="yellow-cords" type="checkbox" checked> Показать патч-корды PoE №2 · 12</label>
+              <label><input id="power-cables" type="checkbox" checked> Силовые кабели · 7</label>
+              <label><input id="incoming-cables" type="checkbox" checked> Линии с крыши · 48</label>
+              <label><input id="service-cords" type="checkbox" checked> Показать патч-корды NVR и роутера · 5</label>
+              <label><input id="network-link-1" type="checkbox" checked> Имитация связи PoE №1</label>
+              <label><input id="network-link-2" type="checkbox" checked> Имитация связи PoE №2</label>
+              <label class="cord-color-label">Цвет всех патч-кордов<select id="patch-cord-color" aria-label="Цвет всех патч-кордов"><option value="scheme">По схеме</option><option value="red">Красный</option><option value="blue">Синий</option><option value="yellow">Жёлтый</option><option value="green">Зелёный</option><option value="gray">Серый</option><option value="pink">Розовый</option><option value="lime">Салатовый</option><option value="cyan">Голубой</option><option value="violet">Фиолетовый</option></select></label>
+              <label><input id="transparent" type="checkbox"> Прозрачный каркас</label>
+              <label><input id="air" type="checkbox"> Вентиляция и потоки</label>
+              <label><input id="labels" type="checkbox" checked> Подписи</label>
+            </div>
+          </details>
+          <details class="control-disclosure led-disclosure" id="led-disclosure" name="rack-controls">
+            <summary><span class="led-swatch" aria-hidden="true"></span><span>Подсветка</span></summary>
+            <div class="control-content led-controls">
+              <label><input id="red-led" type="checkbox"> Включить ленты</label>
+              <label>Цвет<select id="led-color" aria-label="Цвет LED-подсветки"><option value="red">Красный</option><option value="blue">Синий</option><option value="white">Белый</option><option value="green">Зелёный</option><option value="purple">Фиолетовый</option><option value="warm">Тёплый</option></select></label>
+              <label class="led-brightness">Яркость<input id="led-brightness" type="range" min="5" max="100" step="5" value="70"><output id="led-brightness-value" aria-hidden="true">70%</output></label>
+              <label><input id="led-dim-studio" type="checkbox" checked> Приглушить внешний свет</label>
+            </div>
+          </details>
+          <details class="control-disclosure rack-units" id="rack-units" name="rack-controls">
+            <summary><span>Схема 18U <span id="rack-units-free"></span></span></summary>
+            <div class="control-content rack-unit-panel">
+              <table class="rack-unit-table" aria-label="Занятость передних и задних стоек">
+                <thead><tr><th scope="col">Юнит</th><th scope="col">Спереди</th><th scope="col">Сзади</th></tr></thead>
+                <tbody id="rack-unit-rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="viewport" aria-label="3D-сцена шкафа">
+        <div id="scene"></div>
+        <p id="scene-status" class="scene-status" role="status" hidden></p>
+        <noscript><p class="scene-status">Для интерактивного просмотра шкафа включите JavaScript.</p></noscript>
+        <div class="scene-tag"><span class="live-dot"></span><b>3D-МОДЕЛЬ</b><span class="tag-divider"></span><span>мм</span></div>
+        <div class="orientation"><span class="orientation-arrow">↗</span><small id="orientation-label">ОРБИТАЛЬНАЯ КАМЕРА</small></div>
+        <div id="warning" class="warning" role="status"></div>
+        <div class="legend" aria-label="Обозначения"><span><i class="blue"></i>Сеть</span><span><i class="orange"></i>Питание</span><span id="cooling-legend" hidden><i class="cyan"></i>Решётки</span><span id="fan-legend" hidden><i class="fan-color"></i>Встроенные вентиляторы</span><span id="airflow-legend" hidden title="Условная схема движения воздуха">Бирюзовый — приток · янтарный — выход · фиолетовый — предполагаемый выдув вентиляторов</span></div>
+        <div class="scene-hint">Перетаскивайте для вращения <span>·</span> колесо — масштаб</div>
+        <div id="config-status" class="config-status" role="status" hidden></div>
+      </section>
+
+      <footer class="selection-bar">
+        <div class="selection-card"><span class="selection-icon">▦</span><div><small>ВЫБРАНО</small><b id="selected-name">—</b></div></div>
+        <div class="selection-actions">
+          <label class="position-control"><span id="position-label">Позиция</span><select id="position" aria-describedby="move-status"></select></label>
+          <button id="move-btn" class="secondary" aria-describedby="move-status">Переместить</button>
+          <span id="move-status" class="hint" role="status"></span>
+          <button id="inspected-cord-toggle" class="secondary" type="button" hidden></button>
+          <button id="focus-btn" class="secondary">Приблизить</button>
+          <button id="device-inspection-toggle" type="button" aria-pressed="false" hidden>Осмотреть отдельно</button>
+          <details id="inspection-menu" name="rack-controls">
+            <summary class="secondary">Осмотр</summary>
+            <div class="inspection-menu-panel">
+              <button id="inspect-pull" type="button">Выдвинуть выбранное</button>
+              <button id="inspect-isolate" type="button">Осмотреть отдельно</button>
+              <button id="inspect-all" type="button">Разнести весь шкаф</button>
+            </div>
+          </details>
+        </div>
+        <div class="ups-chip"><small>ИБП</small><span class="ups-indicator"></span><b class="fixed-ups">ExeGate ServerRM UNL-2000</b></div>
+      </footer>
+      <div id="inspection-tools" role="group" aria-label="Управление осмотром" hidden>
+        <button id="inspection-prev" type="button" aria-label="Предыдущее устройство" title="Предыдущее устройство" hidden>←</button>
+        <button id="inspection-next" type="button" aria-label="Следующее устройство" title="Следующее устройство" hidden>→</button>
+        <label id="inspection-amount-label" for="inspection-amount" hidden>Вылет</label>
+        <input id="inspection-amount" type="range" min="0" max="100" step="1" value="0" hidden>
+        <button id="inspection-cover" type="button" hidden>Снять крышку</button>
+        <button id="inspection-return" class="secondary" type="button">Вернуть в шкаф</button>
+        <p id="inspection-note" class="hint" role="status"></p>
+      </div>
+    </main>
+  </div>
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.min.js"}}</script>
+<script type="module" src="src/fullscreen.js?v=racklab-20261128-398"></script>
+<script type="module" src="src/main.js?v=racklab-20261128-398"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

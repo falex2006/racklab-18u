@@ -1,0 +1,693 @@
+{
+  "modelRevision": "racklab-20261128-398",
+  "sizeOrder": "width × depth × height unless specified per item",
+  "units": "mm",
+  "rackUnitHeight": 44.45,
+  "mountingEars": {
+    "confirmedForAllListedEquipment": false,
+    "centerSpacingMm": 465.1,
+    "holePitchMm": [
+      15.875,
+      15.875,
+      12.7
+    ],
+    "earOutline": "Chassis-matched brackets where applicable. Integral fixing ends on patch panels, organizers, blank panels and DIN enclosure. U18 has no modeled rack hardware.",
+    "visibleFrontHardware": "EKF TERACOM M6×16 zinc-plated pan screws, black cup washers and square cage nuts. Support-kit hardware is listed separately. U18 has no modeled hardware.",
+    "kit": {
+      "sku": "TRC-M6x16-s20",
+      "shankLengthMm": 16,
+      "photoFit": true,
+      "modeledWasherOutsideDiameterMm": 12.5,
+      "source": "https://ekfgroup.com/ru/catalog/products/komplekt-vint-shajba-gajka-m6-15-teracom"
+    },
+    "modeledWasherOutsideDiameterMm": 12.5
+  },
+  "cabinet": {
+    "model": "ExeGate EC-WM-18U.600.G.BLACK",
+    "partNumber": "EX300270",
+    "width": 600,
+    "height": 901,
+    "depth": 600,
+    "usefulDepth": 550,
+    "massKg": 27.4,
+    "loadKg": 60,
+    "source": "https://www.exegate.hk/catalogue/net/cab/ex300270.html",
+    "outerDepthEnvelopeMm": 600,
+    "rearWallContactClearanceMm": 0,
+    "cableEntries": {
+      "roof": {
+        "throughOpening": true,
+        "removableCover": true,
+        "approximateCoverMm": [
+          180,
+          70
+        ]
+      },
+      "base": {
+        "throughOpening": true,
+        "removableCover": true,
+        "approximateCoverMm": [
+          172,
+          58
+        ]
+      },
+      "rear": {
+        "throughOpening": true,
+        "removableCovers": 2,
+        "modeledOpeningMm": [
+          180,
+          68
+        ],
+        "modeledCoverFaceMm": [
+          179,
+          67
+        ],
+        "modeledCenterHeightsMm": [
+          116,
+          783
+        ]
+      },
+      "note": "Manufacturer confirms entries through roof, base and rear; cover opening dimensions and rear count are reconstructed from product images, not published dimensions."
+    },
+    "roofFanMounts": {
+      "quantity": 2,
+      "diameterMm": 120,
+      "fansInstalled": false,
+      "ventPattern": "Two staggered fields based on the user's photo. ExeGate's catalog top view shows a single field.",
+      "ventFieldEstimateMm": [
+        102,
+        117
+      ]
+    },
+    "frontDoor": {
+      "hingeSide": "right",
+      "lockSide": "left",
+      "closedLeafAtFront": true,
+      "swingWhenOpen": "adjustable from 0 to 180 degrees with selectable right or left pivot side",
+      "leafWidthEstimateMm": 560,
+      "leafHeightEstimateMm": 822,
+      "topBottomRailEstimateMm": 5,
+      "glassCentering": "Centered between equal black margins; blue lines touch the opening edges.",
+      "formedOuterShoulderWidthEstimateMm": 19,
+      "formedOuterShoulderSetbackEstimateMm": 1.25,
+      "bottomRetainer": "thin gasket seam; no wide crossbar",
+      "frameAndHingeGeometry": "approximate from official photos",
+      "visibleGlassWidthMm": 390,
+      "visibleGlassHeightMm": 812,
+      "edgeToStripeMm": 85,
+      "stripeWidthMm": 5
+    },
+    "factoryFinish": "Black RAL 9004"
+  },
+  "items": [
+    {
+      "id": "fan",
+      "model": "Reserved U18 fan module envelope",
+      "u": 18,
+      "sizeMm": [
+        410,
+        250,
+        55
+      ],
+      "massKg": null,
+      "powerW": null,
+      "certainty": "Provisional space reservation only. SKU, cooling, fasteners, display, mass and electrical load remain unspecified.",
+      "mountedSizeMm": {
+        "width": 410,
+        "depth": 250,
+        "height": 55
+      }
+    },
+    {
+      "id": "ventBlank2",
+      "model": "SYSMATRIX BP 0018.900 perforated 19-inch blank panel",
+      "u": 8,
+      "sizeMm": [
+        490,
+        5,
+        44.5
+      ],
+      "sizeOrder": "width × depth × height",
+      "massKg": 0.192,
+      "manufacturer": "SYSMATRIX",
+      "finish": "black RAL 9004",
+      "material": "steel",
+      "perforation": "hexagonal",
+      "perforationRows": 3,
+      "clearOpeningAcrossFlatsMm": 8,
+      "steelWebMm": 1.5,
+      "sideEdgeMarginMm": 25.925,
+      "nominalRequestedSideEdgeMarginMm": 25,
+      "modeledSheetWidthMm": 482.6,
+      "cellsPerRow": 45,
+      "mountingSlots": "two horizontal obround holes per flange",
+      "source": "https://sysmatrix.ru/catalog/accessories/ventiliruemye-falshpaneli/bp-0018.900/",
+      "certainty": "Official SYSMATRIX catalog: 490×5×44.5 mm, 192 g, 1.2 mm steel, RAL 9004; 3 rows, 8 mm clear opening, 1.5 mm webs and 25 mm side edge clearance per user dimensions",
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 18.4,
+        "height": 48.475
+      }
+    },
+    {
+      "id": "patch1",
+      "model": "KRAULER KRA-PB19-UN-5e-124 · Cat.5e · 24 RJ45 · dual IDC",
+      "u": 17,
+      "sizeMm": [
+        482,
+        100,
+        44.45
+      ],
+      "massKg": 1.4,
+      "certainty": "Model and quantity confirmed. Depth and mass estimated. Integral fixing ends. User's four groups of six differ from the pictured KRAULER three groups of eight.",
+      "factoryFinish": "Black; KRAULER listing identifies the selected variant as black",
+      "source": "https://www.algsoft.ru/product_info.php?products_id=101657282",
+      "massCertainty": "estimated",
+      "mountedSizeMm": {
+        "width": 482,
+        "depth": 109.05,
+        "height": 47.95
+      }
+    },
+    {
+      "id": "org1",
+      "model": "W&T WT-2049A",
+      "u": 16,
+      "sizeMm": [
+        482.6,
+        39.65,
+        44.45
+      ],
+      "massKg": 0.7,
+      "ringCount": 25,
+      "orientation": "comb rows extend outward from mounting rails toward the door under a removable cap that nearly reaches the glass",
+      "certainty": "W&T confirms 1U and removable metal cover; retailer reports 25 rings. Body dimensions describe the modeled mounting geometry. Factory depth is unpublished.",
+      "factoryFinish": "Black metal; seller listing identifies WT-2049A as black",
+      "source": "https://wtlan.ru/catalog/glavnaya/1215/",
+      "massCertainty": "estimated",
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 52.75,
+        "height": 44.25
+      },
+      "sizeOrder": "modeled width × projection forward of rail × nominal 1U height",
+      "manufacturerDepthMm": null
+    },
+    {
+      "id": "dahua1",
+      "model": "Dahua S3226-24ET-240",
+      "u": 15,
+      "sizeMm": [
+        440,
+        220,
+        43.7
+      ],
+      "massKg": 2.47,
+      "certainty": "manufacturer datasheet; per-user rack ears",
+      "factoryFinish": "Black sheet-metal casing; color code not published",
+      "powerMaxW": 265,
+      "poeBudgetW": 240,
+      "source": "https://www.dahuasecurity.com/it/products/Transmission/PoE-Switches/Desktop-PoE-Switch/S3226-24ET-240",
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 233.62,
+        "height": 47.575
+      }
+    },
+    {
+      "id": "patch2",
+      "model": "KRAULER KRA-PB19-UN-5e-124 · Cat.5e · 24 RJ45 · dual IDC",
+      "u": 14,
+      "sizeMm": [
+        482,
+        100,
+        44.45
+      ],
+      "massKg": 1.4,
+      "certainty": "Model and quantity confirmed. Depth and mass estimated. Integral fixing ends. User's four groups of six differ from the pictured KRAULER three groups of eight.",
+      "factoryFinish": "Black; KRAULER listing identifies the selected variant as black",
+      "source": "https://www.algsoft.ru/product_info.php?products_id=101657282",
+      "massCertainty": "estimated",
+      "mountedSizeMm": {
+        "width": 482,
+        "depth": 109.05,
+        "height": 47.95
+      }
+    },
+    {
+      "id": "org2",
+      "model": "W&T WT-2049A",
+      "u": 13,
+      "sizeMm": [
+        482.6,
+        39.65,
+        44.45
+      ],
+      "massKg": 0.7,
+      "ringCount": 25,
+      "orientation": "comb rows extend outward from mounting rails toward the door under a removable cap that nearly reaches the glass",
+      "certainty": "W&T confirms 1U and removable metal cover; retailer reports 25 rings. Body dimensions describe the modeled mounting geometry. Factory depth is unpublished.",
+      "factoryFinish": "Black metal; seller listing identifies WT-2049A as black",
+      "source": "https://wtlan.ru/catalog/glavnaya/1215/",
+      "massCertainty": "estimated",
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 52.75,
+        "height": 44.25
+      },
+      "sizeOrder": "modeled width × projection forward of rail × nominal 1U height",
+      "manufacturerDepthMm": null
+    },
+    {
+      "id": "dahua2",
+      "model": "Dahua S3226-24ET-240",
+      "u": 12,
+      "sizeMm": [
+        440,
+        220,
+        43.7
+      ],
+      "massKg": 2.47,
+      "certainty": "manufacturer datasheet; per-user rack ears",
+      "factoryFinish": "Black sheet-metal casing; color code not published",
+      "powerMaxW": 265,
+      "poeBudgetW": 240,
+      "source": "https://www.dahuasecurity.com/it/products/Transmission/PoE-Switches/Desktop-PoE-Switch/S3226-24ET-240",
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 233.62,
+        "height": 47.575
+      }
+    },
+    {
+      "id": "org3",
+      "model": "W&T WT-2049A",
+      "u": 11,
+      "sizeMm": [
+        482.6,
+        39.65,
+        44.45
+      ],
+      "massKg": 0.7,
+      "ringCount": 25,
+      "orientation": "comb rows extend outward from mounting rails toward the door under a removable cap that nearly reaches the glass",
+      "certainty": "W&T confirms 1U and removable metal cover; retailer reports 25 rings. Body dimensions describe the modeled mounting geometry. Factory depth is unpublished.",
+      "factoryFinish": "Black metal; seller listing identifies WT-2049A as black",
+      "source": "https://wtlan.ru/catalog/glavnaya/1215/",
+      "massCertainty": "estimated",
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 52.75,
+        "height": 44.25
+      },
+      "sizeOrder": "modeled width × projection forward of rail × nominal 1U height",
+      "manufacturerDepthMm": null,
+      "role": "Cable organizer between SG1016 and Dahua PoE No. 2. SG1016 RJ45 16 rises into lower comb and leaves toward the roof."
+    },
+    {
+      "id": "gigabit",
+      "model": "Dahua DH-SG1016",
+      "u": 10,
+      "sizeMm": [
+        440,
+        155,
+        43.7
+      ],
+      "massKg": 1.63,
+      "powerMaxW": 7,
+      "certainty": "official Dahua datasheet; rack mount specified; ear shape schematic",
+      "factoryFinish": "Black metal casing; color code not published",
+      "source": "https://www.dahuasecurity.com/in/products/Transmission/IT-Channel-Products/SOHO-Switch/SG1016",
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 164.85,
+        "height": 47.575
+      }
+    },
+    {
+      "id": "nvr16",
+      "model": "Hikvision DS-7616NI-Q2/16P",
+      "u": 9,
+      "sizeMm": [
+        385,
+        315,
+        52
+      ],
+      "massKg": 2.6,
+      "certainty": "project brief; 1U per user",
+      "cooling": {
+        "builtInFans": 1,
+        "location": "rear panel, right side",
+        "modelledRearExhaust": true,
+        "direction": "out of device toward cabinet rear; schematic until installed unit is checked",
+        "source": "https://assets.hikvision.com/prd/public/all/doc/m000000580/Datasheet-of-DS-7616NI-Q2_16P-NVRD_V4.71.200_20230906.pdf"
+      },
+      "factoryFinish": "Black metal casing; color code not published",
+      "source": "https://assets.hikvision.com/prd/public/all/doc/m000000580/Datasheet-of-DS-7616NI-Q2_16P-NVRD_V4.71.200_20230906.pdf",
+      "powerMaxW": 15,
+      "powerCondition": "Without HDD and with PoE off",
+      "poeBudgetW": 150,
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 327.45,
+        "height": 52
+      }
+    },
+    {
+      "id": "nvr32",
+      "model": "Hikvision DS-7732NI-M4",
+      "u": 6,
+      "sizeMm": [
+        440,
+        389,
+        72
+      ],
+      "massKg": 5,
+      "certainty": "Manufacturer datasheet: maximum 5 kg without HDD; 440 × 389 × 72 mm; 19-inch rack-mounted 1.5U chassis; 2U mounting reserve in this cabinet",
+      "cooling": {
+        "builtInFans": "not confirmed",
+        "passiveVent": "rear grille in manufacturer physical-interface drawing",
+        "source": "https://assets.hikvision.com/prd/public/all/doc/m000060962/DS-7732NI-M4_Datasheet_20250114.pdf"
+      },
+      "factoryFinish": "Black metal casing; color code not published",
+      "source": "https://assets.hikvision.com/prd/public/all/doc/m000060962/DS-7732NI-M4_Datasheet_20250114.pdf",
+      "powerMaxW": 15,
+      "powerCondition": "Without HDD",
+      "rearSupport": {
+        "model": "AD-TEK ADRMSB-150",
+        "ledgeOverlapMm": 35.8,
+        "spacerMm": 6.45,
+        "modeledContactPerSpacerMm": [
+          22,
+          26.8
+        ],
+        "modeledSpacerCount": 2,
+        "status": "geometric fit estimate"
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 398.707,
+        "height": 72
+      }
+    },
+    {
+      "id": "din",
+      "model": "ЦМО PS-3U КП-АВ-9005 + ZJBeny BB1-63 + DEKRON + Welrok + 2× Legrand 004285",
+      "u": 3,
+      "sizeMm": [
+        482.6,
+        75,
+        133
+      ],
+      "massKg": 2.42,
+      "certainty": "Manufacturer passport and user photo for enclosure. Window estimated from photos. BENY and Legrand have manufacturer envelope drawings. DEKRON casing is provisional. Welrok and UPS share simulated mains input around 230 V ±8.5 V.",
+      "components": [
+        {
+          "model": "ZJBeny BB1-63 1P 40A DC 300V",
+          "quantity": 1,
+          "sizeMm": [
+            17.8,
+            74,
+            98.5
+          ],
+          "sizeOrder": "width × depth × height",
+          "sizeCertainty": "Manufacturer drawing",
+          "currentA": 40,
+          "voltageDC": 300,
+          "breakingCapacityKA": 6,
+          "massKg": 0.115,
+          "dinModules": 1,
+          "mounting": "35 mm DIN rail",
+          "source": "https://www.beny.com/wp-content/uploads/2021/04/DC-circuit-breaker-BB1-63-datasheet-IEC-2021-BENY-New.pdf"
+        },
+        {
+          "model": "Welrok VIP-63 bk / MF63",
+          "quantity": 1,
+          "sizeMm": [
+            36,
+            66,
+            85
+          ],
+          "sizeOrder": "W×D×H",
+          "currentA": 63,
+          "massKg": 0.155,
+          "dinModules": 2,
+          "mounting": "35 mm DIN rail",
+          "source": "https://www.welrok.com/relay/welrok-vip-63-bk"
+        },
+        {
+          "model": "DEKRON ОПВ-D-1P opv-D1-dek",
+          "quantity": 1,
+          "sizeMm": [
+            18,
+            66,
+            70
+          ],
+          "sizeOrder": "W×D×H",
+          "sizeCertainty": "provisional envelope; only 1P DIN unit and electrical rating verified",
+          "massKg": 0.15,
+          "massCertainty": "estimated",
+          "rating": "In 5 kA; Uc 275 V; signalling",
+          "dinModules": 1,
+          "mounting": "35 mm DIN rail",
+          "source": "https://www.elec.ru/news/2026/10/30/novinki-dekron-professionalnaja-serija-modulnogo-o.html"
+        },
+        {
+          "model": "Legrand 004285",
+          "quantity": 2,
+          "sizeMm": [
+            45,
+            62,
+            83
+          ],
+          "sizeOrder": "W×D×H; depth inferred from the two drawing dimensions",
+          "railPlaneToFaceMm": 55.8,
+          "rearReachPastRailPlaneMm": 6.2,
+          "heightIncludingReleaseTabMm": 88.9,
+          "dinModulesEach": 2.5,
+          "massKgEach": 0.1,
+          "massCertainty": "manufacturer catalog",
+          "mounting": "35 mm DIN rail",
+          "finish": "black by user request (manufacturer original grey RAL 7035)",
+          "rating": "10/16 A; 250 V AC; Schuko 2P+E with shutters",
+          "source": "https://www.legrand.be/fr/catalogue/prise-courant-modul-schuko-250-v-2pt-25-modules-004285"
+        },
+        {
+          "model": "DIN blanking modules",
+          "quantity": 13,
+          "arrangement": "11 before first outlet + 2 between outlets; all remaining DIN window slots closed",
+          "widthMmEach": 17.5,
+          "dinModulesEach": 1,
+          "mounting": "front window fillers",
+          "finish": "black modular snap-in blank, 1 module (17.5 mm pitch)"
+        }
+      ],
+      "factoryFinish": "CMO panel black KP-AV-9005; components retain their own factory colors except Legrand sockets black by user request (original grey RAL 7035)",
+      "frontApertureMm": {
+        "width": 395,
+        "height": 46.6,
+        "note": "Visual reconstruction from user direction; manufacturer does not publish aperture dimensions. Equipment housings remain recessed behind the narrow slot."
+      },
+      "dinRail": {
+        "type": "TS35 top-hat rail",
+        "lengthMm": 390,
+        "sectionWidthMm": 35,
+        "approximateDepthMm": 7.5,
+        "mounting": "Three rear standoffs and punched web. Exact installation position is provisional."
+      },
+      "removableFrontCover": true,
+      "rearCableEntries": {
+        "quantity": 4,
+        "sizeMm": [
+          200,
+          15
+        ]
+      },
+      "massCertainty": "estimated",
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 81.05,
+        "height": 133
+      }
+    },
+    {
+      "id": "ups",
+      "model": "ExeGate ServerRM UNL-2000",
+      "u": 1,
+      "sizeMm": [
+        438,
+        310,
+        86
+      ],
+      "massKg": 12.4,
+      "certainty": "ExeGate manufacturer listing: 438×86×310 mm, 12.4 kg; front styling based on official product image; LCD INPUT follows same simulated mains value as Welrok (230 V ±8.5 V), output remains regulated",
+      "factoryFinish": "Black casing with maker-style LCD amber and green elements; exact paint code not published",
+      "outputLimitW": 1200,
+      "supportFit": {
+        "model": "Eaton SmartRack 4POSTRAILKITWM",
+        "verticalGapMm": 0,
+        "sideClearanceEachMm": 3.25,
+        "projectedContactEachMm": [
+          18.95,
+          288.75
+        ],
+        "modeledContactAreaPerRailMm2": 4936.8125,
+        "status": "geometric fit estimate with ledge cutouts excluded"
+      },
+      "source": "https://www.exegate.com/catalogue/ups/powrm/ex293851.html",
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 322.35,
+        "height": 87.35
+      }
+    }
+  ],
+  "airflow": {
+    "visualization": "schematic only, not CFD",
+    "confirmedEquipmentFan": "DS-7616NI-Q2/16P rear fan",
+    "fanDirection": "rear exhaust shown provisionally"
+  },
+  "auxiliaryEquipment": [
+    {
+      "id": "pdu8",
+      "model": "Internal horizontal PDU, 8 outlets; manufacturer/model not specified",
+      "location": "lower rear interior, directly above UPS; mounted across two rear vertical rack posts",
+      "orientation": "horizontal row; Schuko-style outlets face toward cabinet interior",
+      "outlets": 8,
+      "envelopeMm": [
+        430,
+        44,
+        34
+      ],
+      "sizeOrder": "length × height × depth",
+      "certainty": "user confirmed horizontal orientation, lower rear location above UPS, and outlet count; exact model, dimensions, brackets and outlet appearance are provisional generic reconstruction",
+      "cable": "omitted until explicitly requested",
+      "bodySizeMm": {
+        "width": 430,
+        "height": 44,
+        "depth": 34
+      },
+      "mountedSizeMm": {
+        "width": 482.6,
+        "depth": 35.05,
+        "height": 44.25
+      }
+    }
+  ],
+  "cabinetDetails": {
+    "product": "ExeGate EC-WM-18U.600.G.BLACK EX300270",
+    "doorLeafWidthMm": 560,
+    "doorLeafWidthStatus": "photo-derived proportion; ExeGate publishes only the 600 mm cabinet envelope, not door leaf dimensions",
+    "glassPaneWidthMm": 391.3,
+    "glassPaneHeightMm": 813.3,
+    "glassPaneSizeStatus": "Model dimensions include a 0.65 mm concealed overlap around the 390 × 812 mm visible opening. Exact pane size is unpublished.",
+    "doorLeafHeightMm": 822,
+    "doorFrame": "560 × 822 mm photo-derived leaf, inset 20 mm from each cabinet side. Visible glazing is centered. The blue lines start 85 mm from each outer door edge and are 5 mm wide. The upper and lower glazing rails are estimated at 5 mm each, with a concealed perimeter seal and retainers.",
+    "sidePanelLocks": {
+      "countPerPanel": 3,
+      "type": "two low-profile edge catches plus one upper center lock",
+      "status": "appearance modeled from official photographs; exact latch hardware not dimensioned"
+    },
+    "doorHingeSideSelectable": true,
+    "defaultHingeSide": "right",
+    "doorLockOnOppositeEdge": true,
+    "roofFanOpenings": "two staggered perforation fields based on the user's roof photo, each modeled around a 120 mm fan position; exact hole counts and mounting dimensions are estimates",
+    "roofFrontProfile": {
+      "slopeRiseEstimateMm": 16,
+      "slopeRunEstimateMm": 19,
+      "verticalApronMm": 20,
+      "inwardHemEstimateMm": 6,
+      "closedDoorGapEstimateMm": 3.5
+    },
+    "cableEntries": {
+      "roof": "rear rectangular entry cover; opening size approximate",
+      "base": "rear rectangular cable-entry cover; no false base ventilation field",
+      "rearPanel": "upper and lower rectangular cable-entry covers",
+      "manufacturerConfirmed": true
+    },
+    "sidePanels": "smooth dark folded sheet; no perforated side vents; two edge catches and upper center lock per official photos",
+    "rearWall": {
+      "includedAsSeparatePanel": true,
+      "explicitlyListedRemovable": false,
+      "modelState": "screw-fastened in the assembled cabinet; its visibility can be toggled for inspection",
+      "modeledExteriorPlaneZMm": -300,
+      "modeledScrewCount": 6,
+      "modeledMountingKeyholeCount": 4
+    },
+    "frontDoorLock": "chrome cylinder with a compact pair of loop-bow keys on a shared split ring, hanging close beneath the lock",
+    "frontDoorHinges": "concealed vertical pivot pins at the top and bottom door edges, seated in flush roof and base receivers; user-directed reconstruction, exact factory pin geometry not dimensioned"
+  },
+  "incomingCableLooms": {
+    "externalLengthMm": 1500,
+    "jacketColor": "gray",
+    "groups": [
+      {
+        "target": "patch1",
+        "ports": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "termination": "IDC"
+      },
+      {
+        "target": "patch2",
+        "ports": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "termination": "IDC"
+      },
+      {
+        "target": "gigabit",
+        "ports": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "termination": "RJ45",
+        "via": "org3"
+      }
+    ]
+  }
+}
