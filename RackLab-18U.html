@@ -402,7 +402,7 @@ button:active { transform: translateY(1px); }
 }
 
 </style>
-<meta name="racklab-revision" content="racklab-20261128-406">
+<meta name="racklab-revision" content="racklab-20261128-407">
 <!-- Three.js license
 The MIT License
 
@@ -9948,7 +9948,7 @@ function drawUpsLcd(ctx,inputVoltage,outputVoltage,loadPercent,batteryPercent){
  const onBattery=inputVoltage===null;
  ctx.fillStyle='#343532';
  ctx.fillRect(0,0,w,h);
- // The factory LCD stacks rising charge bars over descending load bars.
+ // The factory LCD uses level, rectangular segments in two horizontal rows.
  ctx.fillStyle=green;
  ctx.fillRect(31,42,67,44);
  ctx.fillRect(42,33,13,11);
@@ -9958,11 +9958,11 @@ function drawUpsLcd(ctx,inputVoltage,outputVoltage,loadPercent,batteryPercent){
  ctx.fillRect(48,57,4,16);
  ctx.fillRect(74,63,14,4);
  for(let i=0;i<4;i++){
-  const x=127+i*77,chargeHeight=7+i*6,loadHeight=25-i*6;
+  const x=127+i*77;
   ctx.fillStyle=i<Math.ceil(batteryPercent/25)?green:'#314736';
-  ctx.fillRect(x,55-chargeHeight,62,chargeHeight);
+  ctx.fillRect(x,44,62,11);
   ctx.fillStyle=i<Math.ceil(loadPercent/25)?amber:dim;
-  ctx.fillRect(x,85-loadHeight,62,loadHeight);
+  ctx.fillRect(x,66,62,18);
  }
  const rounded=(x,y,w,h,r)=>{
   ctx.beginPath();
