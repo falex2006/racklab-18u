@@ -2,6 +2,7 @@
 /*.png
 /*.glb
 !/RackLab-18U-20261128-v398.glb
+!/RackLab-18U-20261128-v406.glb
 __pycache__/
 *.pyc
 .env
