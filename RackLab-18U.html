@@ -402,7 +402,7 @@ button:active { transform: translateY(1px); }
 }
 
 </style>
-<meta name="racklab-revision" content="racklab-20261128-407">
+<meta name="racklab-revision" content="racklab-20261129-408">
 <!-- Three.js license
 The MIT License
 
@@ -6553,8 +6553,8 @@ function cableRouteMeasurements(route,connectorAllowanceMm=patchCordEstimate.con
  for(const {v0,v1,v2,v3} of route.curves){
   const first=v1.clone().sub(v0),second=v2.clone().sub(v1),third=v3.clone().sub(v2);
   const firstChange=second.clone().sub(first),secondChange=third.clone().sub(second);
-  for(let sample=0;sample<=200;sample++){
-   const t=sample/200,u=1-t;
+  for(let sample=0;sample<=2000;sample++){
+   const t=sample/2000,u=1-t;
    velocity.copy(first).multiplyScalar(3*u*u).addScaledVector(second,6*u*t).addScaledVector(third,3*t*t);
    acceleration.copy(firstChange).multiplyScalar(6*u).addScaledVector(secondChange,6*t);
    const numerator=cross.crossVectors(velocity,acceleration).length();
@@ -6566,6 +6566,7 @@ function cableRouteMeasurements(route,connectorAllowanceMm=patchCordEstimate.con
   endToEndLengthMm:Number(endToEndLengthMm.toFixed(1)),
   minimumPathBendMm:Number.isFinite(minimumRadius)?Number(minimumRadius.toFixed(1)):null,
   sampledMinimumBendMm:Number.isFinite(minimumRadius)?minimumRadius:null,
+  curveControlPointsMm:route.curves.map(({v0,v1,v2,v3})=>[v0,v1,v2,v3].map(point=>point.toArray())),
   trialLengthMm,
  };
 }
