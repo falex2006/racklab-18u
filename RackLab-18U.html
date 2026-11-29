@@ -402,7 +402,7 @@ button:active { transform: translateY(1px); }
 }
 
 </style>
-<meta name="racklab-revision" content="racklab-20261129-410">
+<meta name="racklab-revision" content="racklab-20261129-411">
 <!-- Three.js license
 The MIT License
 
@@ -6718,6 +6718,7 @@ function patchCordMeasurementsMarkup(group){
  const routes=cordRoutes(group);
  if(!routes.length)return '';
  const disconnected=unpluggedPorts[group.userData.switchId];
+ const tightestRadius=Math.min(...routes.map(route=>route.minimumPathBendMm));
  const rows=routes.map(({patchPort,switchPort,endToEndLengthMm,minimumPathBendMm,trialLengthMm})=>
   `<tr><td><button class="patch-port-toggle" type="button" data-patch-port="${switchPort}" aria-label="Патч-корд ${patchPort} → ${switchPort}" aria-pressed="${!disconnected.has(switchPort)}" title="Подключить или отключить шнур">${patchPort}→${switchPort}</button></td><td>${format(endToEndLengthMm,1)}</td><td>${format(minimumPathBendMm,1)}</td><td>${format(trialLengthMm,0)}</td></tr>`).join('');
  return `<details class="cord-measurements"><summary id="patch-length-summary">Длины патч-кордов</summary>
@@ -6730,6 +6731,7 @@ function patchCordMeasurementsMarkup(group){
   <p class="hint" id="cable-inspection-status" role="status"></p>
   <p class="hint">Подключено <span id="patch-connected-count"></span> из ${routes.length}. Нажмите на номер порта для подключения или отключения шнура.</p>
   <p class="hint">Длина от кончика до кончика штекеров. Пробный номинал включает 30 мм запаса и допуск −5 %. Радиус изгиба выбранного шнура нужно проверить на примерке.</p>
+  <p class="hint" role="note">Самый тесный изгиб в этой группе — ${format(tightestRadius,2)} мм. Это меньше 29 мм для контрольного профиля FS Cat.6 28 AWG; соответствие кабеля не подтверждено.</p>
   <p class="hint" id="patch-clearance-summary"></p>
   <p class="hint">От крышки органайзера до ближайшей детали закрытой двери: ${format(group.userData.coverToDoorMm,2)} мм.</p>
   <details id="patch-cord-fit" class="rear-cable-fit">
