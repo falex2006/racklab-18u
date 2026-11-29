@@ -62,6 +62,7 @@ const rackProfilesLayer=document.querySelector('#rack-profiles-layer');
 const rackFastenersLayer=document.querySelector('#rack-fasteners-layer');
 const sidebarClose=document.querySelector('#sidebar-close');
 const compactWorkspace=matchMedia('(max-width: 900px)');
+const canvasFirstWorkspace=matchMedia('(max-width: 1440px)');
 const compactViewSelect=document.querySelector('#compact-view');
 const cabinetViewButtons=[...document.querySelectorAll('[data-view]')];
 for(const button of cabinetViewButtons)compactViewSelect.add(new Option(button.textContent,button.dataset.view));
@@ -71,7 +72,9 @@ function preferredSidebarCollapsed(){
   const stored=localStorage.getItem(sidebarStorageKey());
   if(stored!==null)return stored==='true';
  }catch{}
- return compactWorkspace.matches;
+ // Preserve the whole canvas on typical laptop and in-app browser widths;
+ // the panel stays one click away and explicit user preference still wins.
+ return compactWorkspace.matches||canvasFirstWorkspace.matches;
 }
 let sidebarCollapsed=preferredSidebarCollapsed();
 let sidebarBeforeFullscreen=null;
@@ -4675,11 +4678,14 @@ else if(d.id==='nvr32'){
  // red square power button and three small status indicators sit at the right.
  const edge=coated('#a8afb1',.38,.47),fascia=coated('#090a0b',.22,.17),dark=mat('#050708',.28,.4);
  const frontUsb=[[-194,-24.4],[-170.7,-24.4]];
+ // Coordinates below are traced from the supplied straight-on Hikvision
+ // product photo (440 mm body width / 72 mm chassis height). Manufacturer
+ // drawings do not dimension the keys; allow roughly ±2–3 mm for perspective.
  const keyPositions=[
-  [36.8,-.1,'Menu'],[70,-.1,'Back'],[100.2,-.1,'Left'],[133.3,-.1,'Right'],
-  [163.4,-.1,'Enter'],[116.6,16.7,'Up'],[116.6,-17.2,'Down']
+  [36.8,4.5,'Menu'],[70,4.5,'Back'],[100.2,4.5,'Left'],[133.3,4.5,'Right'],
+  [163.4,4.5,'Enter'],[116.6,21,'Up'],[116.6,-12.5,'Down']
  ];
- const controlX=202.8,powerKeyY=17.6;
+ const controlX=202.8,powerKeyY=22;
  const darkWindow={x:181.5,y:4,radius:3.25};
  const powerOutline=(path,x,y,half,radius)=>{
   const flat=half-radius;
@@ -4758,15 +4764,15 @@ else if(d.id==='nvr32'){
   const map=new THREE.CanvasTexture(graphic);map.colorSpace=THREE.SRGBColorSpace;
   const mark=new THREE.Mesh(new THREE.PlaneGeometry(7.2,4.1),
    new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.02,depthWrite:false,toneMapped:false}));
-  mark.name='M4 navigation legend';mark.position.set(x,10.2,4.72);g.add(mark);
+  mark.name='M4 navigation legend';mark.position.set(x,14.8,4.72);g.add(mark);
  }
 
  // The three factory status symbols are separate from the navigation keys.
  const darkWindowFinish=new THREE.MeshBasicMaterial({color:'#111315',toneMapped:false});
  cylinder(g,darkWindow.radius,.5,darkWindow.x,darkWindow.y,4.38,darkWindowFinish,'z').name='M4 dark circular panel window';
- addNvrStatusIcon(g,d.id,'power',controlX,-.1,4.7,3.45,'#65d98b');
- addNvrStatusIcon(g,d.id,'disk',controlX,-10.1,4.7,3.45,'#f14d46',420,1960,160);
- addNvrStatusIcon(g,d.id,'network',controlX,-20.7,4.7,3.45,'#56b9ef',1190,1570,160);
+ addNvrStatusIcon(g,d.id,'power',controlX,4.5,4.7,3.45,'#65d98b');
+ addNvrStatusIcon(g,d.id,'disk',controlX,-7.5,4.7,3.45,'#f14d46',420,1960,160);
+ addNvrStatusIcon(g,d.id,'network',controlX,-17.5,4.7,3.45,'#56b9ef',1190,1570,160);
 
  const powerButton=new THREE.Shape();
  powerOutline(powerButton,0,0,5.55,1.7);
