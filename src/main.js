@@ -5957,6 +5957,10 @@ function mountPatchCordFit(container,group){
   else cordFitInputs.set(id,{diameterMm,bendRadiusMm});
   update();
  });
+ section.querySelector('#slim-cat6-preset')?.addEventListener('click',()=>{
+  diameter.value='3.8';bend.value='27';
+  section.dispatchEvent(new Event('input',{bubbles:true}));
+ });
  update();
  return update;
 }
@@ -5980,6 +5984,7 @@ function patchCordMeasurementsMarkup(group){
   <p class="hint">От крышки органайзера до ближайшей детали закрытой двери: ${format(group.userData.coverToDoorMm,2)} мм.</p>
   <details id="patch-cord-fit" class="rear-cable-fit">
    <summary>Проверить выбранный шнур</summary>
+   <button class="secondary" id="slim-cat6-preset" type="button">Профиль тонкого Cat.6 28 AWG · 3,8 мм / 27 мм</button>
    <div class="rear-cable-fields">
     <label>Наружный диаметр, мм<input id="candidate-cord-diameter" type="number" min="0" step="any" inputmode="decimal"></label>
     <label>Минимальный радиус по оси, мм<input id="candidate-cord-bend" type="number" min="0" step="any" inputmode="decimal"></label>
