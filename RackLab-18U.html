@@ -402,7 +402,7 @@ button:active { transform: translateY(1px); }
 }
 
 </style>
-<meta name="racklab-revision" content="racklab-20261129-411">
+<meta name="racklab-revision" content="racklab-20261129-412">
 <!-- Three.js license
 The MIT License
 
@@ -6711,6 +6711,10 @@ function mountPatchCordFit(container,group){
   diameter.value='3.8';bend.value='29';
   section.dispatchEvent(new Event('input',{bubbles:true}));
  });
+ section.querySelector('#kordz-pro-preset')?.addEventListener('click',()=>{
+  diameter.value='3.9';bend.value='11.7';
+  section.dispatchEvent(new Event('input',{bubbles:true}));
+ });
  update();
  return update;
 }
@@ -6736,6 +6740,8 @@ function patchCordMeasurementsMarkup(group){
   <p class="hint">От крышки органайзера до ближайшей детали закрытой двери: ${format(group.userData.coverToDoorMm,2)} мм.</p>
   <details id="patch-cord-fit" class="rear-cable-fit">
    <summary>Проверить выбранный шнур</summary>
+   <button class="secondary" id="kordz-pro-preset" type="button">Kordz PRO SlimCat · Ø3,9 мм · радиус 11,7 мм</button>
+   <p class="hint">У производителя есть красный и жёлтый Cat.6 28 AWG в длинах 15, 25 и 50 см. Совместимость маршрута с радиусом ещё проверяется.</p>
    <button class="secondary" id="slim-cat6-preset" type="button">FS Cat.6 28 AWG · Ø3,8 мм · радиус 27 ± 2 мм</button>
    <p class="hint">Проверка использует 29 мм — верхнюю границу паспортного допуска радиуса.</p>
    <div class="rear-cable-fields">
