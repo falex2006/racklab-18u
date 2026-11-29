@@ -1457,8 +1457,11 @@ for(const normal of [-1,1]){
 
  const x=normal*sidePanelCenterX,outer=x+normal*sheet/2,panelZ=-12;
  const panelDepth=470,panelHeight=H-2*capH-3,panelY=H/2;
- const catchY=787,catchPositions=[panelZ-205,panelZ+205];
- const lockY=822;
+ // Manufacturer side photo places the two quick-release catches and the
+ // round fastener slightly lower than the top edge; these Y values are
+ // photo-traced estimates, since the manual does not dimension their centers.
+ const catchY=770,catchPositions=[panelZ-205,panelZ+205];
+ const lockY=805;
  const seam=mat('#101214',.75,.18);
  const latchBezel=mat('#131517',.7,.12),latchWell=mat('#050607',.86,.05);
  const latchButton=mat('#23272a',.68,.12),lockBody=mat('#141617',.62,.18);
